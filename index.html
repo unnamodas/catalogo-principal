@@ -2871,21 +2871,29 @@
 
                     return matchesCategoria && matchesTamanho && matchesCor && matchesPesquisa && matchesStatus;
                 });
-                // 🟢 Ordenação inteligente: na aba Novidades mostra os últimos adicionados primeiro (maior ID)
+                // 🟢 Ordenação inteligente: Novidades por maior ID; nas demais abas, Destaque sempre no topo
                 produtosFiltradosGlobais.sort((a, b) => {
                     if (statusFiltro === 'novidades') {
                         return Number(b.id) - Number(a.id);
                     }
 
+                    let aDestaque = (a.destaque === true || String(a.destaque).toLowerCase() === 'true' || a.Destaque === true || String(a.Destaque).toLowerCase() === 'true') ? 1 : 0;
+                    let bDestaque = (b.destaque === true || String(b.destaque).toLowerCase() === 'true' || b.Destaque === true || String(b.Destaque).toLowerCase() === 'true') ? 1 : 0;
+
+                    // 1ª Regra: Se um é destaque e o outro não, o destaque vai para o topo
+                    if (bDestaque !== aDestaque) {
+                        return bDestaque - aDestaque;
+                    }
+
                     let aNovidade = (a.novidade === true || String(a.novidade).toLowerCase() === 'true' || a.Novidade === true || String(a.Novidade).toLowerCase() === 'true') ? 1 : 0;
                     let bNovidade = (b.novidade === true || String(b.novidade).toLowerCase() === 'true' || b.Novidade === true || String(b.Novidade).toLowerCase() === 'true') ? 1 : 0;
 
-                    // 1º Regra: Se um é novidade e o outro não, a novidade sobe
+                    // 2ª Regra: Se um é novidade e o outro não, a novidade sobe
                     if (bNovidade !== aNovidade) {
                         return bNovidade - aNovidade;
                     }
 
-                    // 2º Regra: Se os dois são iguais (ambos novidade ou ambos comuns), usa o número sorteado na entrada do site
+                    // 3ª Regra: Se os dois empatarem, usa o número sorteado na entrada do site
                     return a.ordemAleatoria - b.ordemAleatoria;
                 });
 
