@@ -1,32 +1,46 @@
 [
     {
-        "id": "423",
-        "nome": "Vestido midi",
-        "por": "379,90",
+        "id": "424",
+        "nome": "Vestido longo",
+        "por": "249,90",
         "novidade": false,
         "destaque": false,
         "vendido": false,
-        "ultimaPeca": true,
+        "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "464342",
+                "codigoBling": "461599",
                 "cor": "Branco",
-                "tamanho": "50",
-                "imagem": "fotos/vestido_171.jpg",
+                "tamanho": "46",
+                "imagem": "fotos/vestido_172.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "464344",
+                "codigoBling": "461600",
                 "cor": "Branco",
                 "tamanho": "48",
-                "imagem": "fotos/vestido_171.jpg",
+                "imagem": "fotos/vestido_172.jpg",
                 "vendido": true
             },
             {
-                "codigoBling": "464343",
+                "codigoBling": "461601",
                 "cor": "Branco",
-                "tamanho": "46",
-                "imagem": "fotos/vestido_171.jpg",
+                "tamanho": "50",
+                "imagem": "fotos/vestido_172.jpg",
+                "vendido": true
+            },
+            {
+                "codigoBling": "461602",
+                "cor": "Branco",
+                "tamanho": "52",
+                "imagem": "fotos/vestido_172.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "461749",
+                "cor": "Branco",
+                "tamanho": "54",
+                "imagem": "fotos/vestido_172.jpg",
                 "vendido": true
             }
         ]
