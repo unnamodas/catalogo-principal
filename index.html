@@ -313,7 +313,7 @@
         .categories-tabs {
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-start !important;
+            justify-content: center;
             gap: 8px;
             padding-top: 5px;
             padding-bottom: 5px;
@@ -1971,6 +1971,11 @@
         /* 🟢 Oculta o filtro de tamanhos temporariamente */
         .sizes-container:has(#sizes-tabs),
         #sub-sizes-container {
+            display: none !important;
+        }
+
+        /* 🟢 Oculta a aba Promo temporariamente */
+        #status-liquidacao {
             display: none !important;
         }
     </style>
