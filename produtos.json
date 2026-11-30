@@ -1,6 +1,6 @@
 [
     {
-        "id": "429",
+        "id": "430",
         "nome": "Vestido midi",
         "por": "349,90",
         "novidade": true,
@@ -9,38 +9,31 @@
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466981",
-                "cor": "Verde",
+                "codigoBling": "467024",
+                "cor": "Vermelho",
                 "tamanho": "46",
-                "imagem": "fotos/vestido_175.jpg",
+                "imagem": "fotos/vestido_176verm.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466982",
-                "cor": "Verde",
-                "tamanho": "48",
-                "imagem": "fotos/vestido_175.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "466983",
-                "cor": "Verde",
+                "codigoBling": "467023",
+                "cor": "Azul Marinho",
                 "tamanho": "50",
-                "imagem": "fotos/vestido_175.jpg",
+                "imagem": "fotos/vestido_176azma.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466984",
-                "cor": "Verde",
-                "tamanho": "52",
-                "imagem": "fotos/vestido_175.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "466985",
-                "cor": "Verde",
+                "codigoBling": "467026",
+                "cor": "Azul Petróleo",
                 "tamanho": "54",
-                "imagem": "fotos/vestido_175.jpg",
+                "imagem": "fotos/vestido_176azpe.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467025",
+                "cor": "Vermelho",
+                "tamanho": "54",
+                "imagem": "fotos/vestido_176verm.jpg",
                 "vendido": false
             }
         ]
