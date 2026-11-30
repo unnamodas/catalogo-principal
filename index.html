@@ -1842,7 +1842,7 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.85);
             color: #000000;
             border: none;
             width: 28px;
@@ -1854,7 +1854,7 @@
             justify-content: center;
             cursor: pointer;
             z-index: 10;
-            opacity: 0;
+            opacity: 0.85;
             transition: opacity 0.3s ease, background 0.3s ease;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
         }
@@ -2942,21 +2942,28 @@
 
                 window.estadoVariantes[produtoId] = corIndex;
                 window.estadoFotosCard[produtoId] = 0;
-                window.modoCorUnica[produtoId] = true;
+                window.modoCorUnica[produtoId] = false; // 🟢 Permite continuar navegando por todas as cores nas setas
 
                 const produto = produtos.find(p => String(p.id) === String(produtoId));
                 const corObj = produto.coresAgrupadas[corIndex];
 
-                // 🟢 FILTRO DE SEGURANÇA: Remove fotos vazias, nulas ou inválidas
-                let fotosDaCor = [...new Set(corObj.fotos)].filter(foto => foto && foto.trim() !== "" && !foto.includes("undefined"));
+                // 🟢 Coloca as fotos da cor clicada primeiro e mantém as fotos das outras cores na sequência
+                let fotosDaCor = [...new Set(corObj.fotos)];
+                produto.variantes.forEach(v => {
+                    if (v.imagem && !fotosDaCor.includes(v.imagem)) {
+                        fotosDaCor.push(v.imagem);
+                    }
+                });
+                fotosDaCor = fotosDaCor.filter(foto => foto && foto.trim() !== "" && !foto.includes("undefined"));
 
                 const trackElement = document.getElementById(`track-${produtoId}`);
                 if (trackElement) {
                     let trackHtml = '';
                     fotosDaCor.forEach((foto, i) => {
                         let classeVisivel = i === 0 ? 'active-img' : '';
-                        // 🟢 Adicionamos o status da cor direto na imagem
-                        trackHtml += `<img src="${foto}" loading="lazy" class="${classeVisivel}" alt="${produto.nome}" data-esgotada="${corObj.esgotada}" onerror="substituirPorPlaceholder(this)">`;
+                        let corDestaFoto = produto.coresAgrupadas.find(c => c.fotos.includes(foto));
+                        let fotoEsgotada = corDestaFoto ? corDestaFoto.esgotada : false;
+                        trackHtml += `<img src="${foto}" loading="lazy" class="${classeVisivel}" alt="${produto.nome}" data-esgotada="${fotoEsgotada}" onerror="substituirPorPlaceholder(this)">`;
                     });
                     trackElement.innerHTML = trackHtml;
                 }
@@ -3044,7 +3051,7 @@
                         carrosselCoresHtml += '</div>';
                     }
 
-                    // 🟢 CORREÇÃO AQUI: Se há filtro de cor ativo, pega TODAS AS FOTOS DAQUELA COR (e não apenas a primeira!)
+                    // 🟢 Coloca as fotos da cor selecionada/filtrada na frente e mantém todas as outras cores no carrossel
                     let fotosParaCarrossel = [];
                     let isFiltroCorAtivo = (corAtual !== 'Todas');
 
@@ -3053,15 +3060,16 @@
                         if (corFiltradaObj) {
                             fotosParaCarrossel = [...new Set(corFiltradaObj.fotos)];
                         }
-                    } else if (window.modoCorUnica[p.id]) {
-                        fotosParaCarrossel = [...new Set(corObj.fotos)];
                     } else {
-                        // 🟢 Coloca as fotos da cor selecionada (a primeira disponível) na frente da lista!
                         fotosParaCarrossel = [...new Set(corObj.fotos)];
-                        p.variantes.forEach(v => {
-                            if (v.imagem && !fotosParaCarrossel.includes(v.imagem)) fotosParaCarrossel.push(v.imagem);
-                        });
                     }
+
+                    // 🟢 Adiciona as fotos das demais cores para que as setas sempre permitam ver todas as variações
+                    p.variantes.forEach(v => {
+                        if (v.imagem && !fotosParaCarrossel.includes(v.imagem)) {
+                            fotosParaCarrossel.push(v.imagem);
+                        }
+                    });
 
                     // Limpa URLs inválidas
                     fotosParaCarrossel = fotosParaCarrossel.filter(foto => foto && typeof foto === 'string' && foto.trim() !== "" && !foto.includes("undefined"));
