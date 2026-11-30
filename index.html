@@ -312,12 +312,10 @@
 
         .categories-tabs {
             display: flex;
-            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
             padding-top: 5px;
-            overflow-x: auto;
-            white-space: nowrap;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
             padding-bottom: 5px;
         }
 
@@ -1510,10 +1508,10 @@
                 /* 🟢 Remove o espaçamento extra para a palavra "Liquidação" não quebrar */
             }
 
-            /* Mantém as abas de categoria (Blusas, Vestidos) no tamanho normal */
+            /* 🟢 Botões de categoria mais compactos para distribuir bem em 2 linhas */
             .category-tab {
-                padding: 6px 14px;
-                font-size: 12px;
+                padding: 6px 11px;
+                font-size: 11px;
             }
 
             /* 🟢 Encolhe especificamente os botões de TAMANHO para caberem na tela */
@@ -1578,11 +1576,12 @@
                 padding: 6px 12px !important;
             }
 
-            /* 🟢 Faz os menus deslizantes chegarem até à borda da tela sem cortes abruptos */
+            /* 🟢 Categorias alinhadas em 2 linhas dentro da margem da tela */
             .categories-tabs {
-                margin-left: -15px !important;
-                margin-right: -15px !important;
-                padding: 5px 15px !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                padding: 5px 0 !important;
+                gap: 6px !important;
             }
 
             .sizes-container {
@@ -1592,7 +1591,6 @@
             }
 
             /* 🟢 Truque invisível para forçar o Safari (iPhone) a não cortar o último botão */
-            .categories-tabs::after,
             .sizes-container::after {
                 content: '';
                 flex: 0 0 1px;
@@ -2038,14 +2036,7 @@
             </div>
         </div>
 
-        <div class="header-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="search-input" placeholder="Buscar por peça..." oninput="lidarBusca(this.value)">
-        </div>
+
     </header>
 
     <div class="container">
@@ -2513,18 +2504,18 @@
                     cat = cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
 
                     // --- 1. REGRA ABSOLUTA DO CONJUNTO ---
-                    if (p.nome.toLowerCase().includes('conjunto')) {
+                    if (p.nome.toLowerCase().includes('conjunto') || p.nome.toLowerCase().includes('trijunto')) {
                         cat = 'Conjuntos';
                     } else {
                         // --- 2. OUTRAS REGRAS E PLURAIS ---
                         if (cat === 'Short' || cat === 'Shorts' || cat === 'Bermuda') {
                             cat = 'Shorts/Bermudas';
                         }
-                        // Adicionando Body junto com Camisa, Kimono, Colete e Regata para virarem Blusas
-                        else if (cat === 'Camisa' || cat === 'Kimono' || cat === 'Colete' || cat === 'Regata' || cat === 'Blusa' || cat === 'Body') {
+                        // Adicionando Body e Blazer junto com Camisa, Kimono, Colete e Regata para virarem Blusas
+                        else if (cat === 'Camisa' || cat === 'Kimono' || cat === 'Colete' || cat === 'Regata' || cat === 'Blusa' || cat === 'Body' || cat === 'Blazer') {
                             cat = 'Blusas';
                         }
-                        else if (cat === 'Vestido') {
+                        else if (cat === 'Vestido' || cat === 'Chemise') {
                             cat = 'Vestidos';
                         }
                         else if (cat === 'Calça') {
@@ -2533,7 +2524,7 @@
                         else if (cat === 'Saia') {
                             cat = 'Saias';
                         }
-                        else if (cat === 'Macacão') {
+                        else if (cat === 'Macacão' || cat === 'Macaquinho' || cat === 'Macaquinhos') {
                             cat = 'Macacões';
                         }
                         else if (cat === 'Trijunto') {
@@ -2541,7 +2532,7 @@
                         }
                     }
 
-                    if (!listasCategorias.includes(cat) && cat.length > 0) {
+                    if (!listasCategorias.includes(cat) && cat.length > 0 && cat !== 'Jardineira' && cat !== 'Jardineiras') {
                         listasCategorias.push(cat);
                     }
                 });
@@ -2833,18 +2824,18 @@
                     let catItem = p.nome.split(' ')[0].charAt(0).toUpperCase() + p.nome.split(' ')[0].slice(1).toLowerCase();
 
                     // --- 1. REGRA ABSOLUTA DO CONJUNTO ---
-                    if (p.nome.toLowerCase().includes('conjunto')) {
+                    if (p.nome.toLowerCase().includes('conjunto') || p.nome.toLowerCase().includes('trijunto')) {
                         catItem = 'Conjuntos';
                     } else {
                         // --- 2. OUTRAS REGRAS E PLURAIS ---
                         if (catItem === 'Short' || catItem === 'Shorts' || catItem === 'Bermuda') {
                             catItem = 'Shorts/Bermudas';
                         }
-                        // Adicionando Body junto com Camisa, Kimono, Colete e Regata para virarem Blusas
-                        else if (catItem === 'Camisa' || catItem === 'Kimono' || catItem === 'Colete' || catItem === 'Regata' || catItem === 'Blusa' || catItem === 'Body') {
+                        // Adicionando Body e Blazer junto com Camisa, Kimono, Colete e Regata para virarem Blusas
+                        else if (catItem === 'Camisa' || catItem === 'Kimono' || catItem === 'Colete' || catItem === 'Regata' || catItem === 'Blusa' || catItem === 'Body' || catItem === 'Blazer') {
                             catItem = 'Blusas';
                         }
-                        else if (catItem === 'Vestido') {
+                        else if (catItem === 'Vestido' || catItem === 'Chemise') {
                             catItem = 'Vestidos';
                         }
                         else if (catItem === 'Calça') {
@@ -2853,7 +2844,7 @@
                         else if (catItem === 'Saia') {
                             catItem = 'Saias';
                         }
-                        else if (catItem === 'Macacão') {
+                        else if (catItem === 'Macacão' || catItem === 'Macaquinho' || catItem === 'Macaquinhos') {
                             catItem = 'Macacões';
                         }
                     }
