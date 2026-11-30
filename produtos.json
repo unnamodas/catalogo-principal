@@ -1,25 +1,46 @@
 [
     {
-        "id": "428",
-        "nome": "Vestido curto",
-        "por": "149,90",
+        "id": "429",
+        "nome": "Vestido midi",
+        "por": "349,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466723",
-                "cor": "Vermelho",
-                "tamanho": "GG",
-                "imagem": "fotos/vestido_174verm.jpg",
+                "codigoBling": "466981",
+                "cor": "Verde",
+                "tamanho": "46",
+                "imagem": "fotos/vestido_175.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466721",
-                "cor": "Azul Marinho",
-                "tamanho": "GG",
-                "imagem": "fotos/vestido_174azma.jpg",
+                "codigoBling": "466982",
+                "cor": "Verde",
+                "tamanho": "48",
+                "imagem": "fotos/vestido_175.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466983",
+                "cor": "Verde",
+                "tamanho": "50",
+                "imagem": "fotos/vestido_175.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466984",
+                "cor": "Verde",
+                "tamanho": "52",
+                "imagem": "fotos/vestido_175.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466985",
+                "cor": "Verde",
+                "tamanho": "54",
+                "imagem": "fotos/vestido_175.jpg",
                 "vendido": false
             }
         ]
