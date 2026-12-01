@@ -1,25 +1,25 @@
 [
     {
         "id": "435",
-        "nome": "Conjunto blusa e calça",
-        "por": "289,90",
+        "nome": "Blusa",
+        "por": "149,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466663",
-                "cor": "Branco",
-                "tamanho": "G1",
-                "imagem": "fotos/conjunto_58bra.jpg",
+                "codigoBling": "466746",
+                "cor": "Bege",
+                "tamanho": "G2",
+                "imagem": "fotos/blusa_62beg.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466666",
-                "cor": "Branco",
-                "tamanho": "G2",
-                "imagem": "fotos/conjunto_58bra.jpg",
+                "codigoBling": "466748",
+                "cor": "Bege",
+                "tamanho": "G3",
+                "imagem": "fotos/blusa_62beg.jpg",
                 "vendido": false
             }
         ]
