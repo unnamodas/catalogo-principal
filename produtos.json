@@ -1,39 +1,39 @@
 [
     {
-        "id": "432",
-        "nome": "Vestido midi",
-        "por": "299,90",
+        "id": "433",
+        "nome": "Blusa",
+        "por": "129,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "464538",
-                "cor": "Vermelho",
-                "tamanho": "50",
-                "imagem": "fotos/vestido_177.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "464537",
+                "codigoBling": "467015",
                 "cor": "Vermelho",
                 "tamanho": "46",
-                "imagem": "fotos/vestido_177.jpg",
-                "vendido": true
-            },
-            {
-                "codigoBling": "464539",
-                "cor": "Vermelho",
-                "tamanho": "52",
-                "imagem": "fotos/vestido_177.jpg",
+                "imagem": "fotos/blusa_92verm.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "464540",
+                "codigoBling": "467017",
                 "cor": "Vermelho",
-                "tamanho": "54",
-                "imagem": "fotos/vestido_177.jpg",
+                "tamanho": "48",
+                "imagem": "fotos/blusa_92verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467018",
+                "cor": "Vermelho",
+                "tamanho": "50",
+                "imagem": "fotos/blusa_92verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467020",
+                "cor": "Vermelho",
+                "tamanho": "52",
+                "imagem": "fotos/blusa_92verm.jpg",
                 "vendido": false
             }
         ]
