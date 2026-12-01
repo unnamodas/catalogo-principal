@@ -1,25 +1,25 @@
 [
     {
-        "id": "443",
+        "id": "444",
         "nome": "Blusa",
-        "por": "169,90",
-        "novidade": false,
+        "por": "179,90",
+        "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "463861",
+                "codigoBling": "466171",
                 "cor": "Branco",
                 "tamanho": "G",
-                "imagem": "fotos/blusa_95.jpg",
+                "imagem": "fotos/blusa_96bra.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "464347",
-                "cor": "Branco",
-                "tamanho": "GG",
-                "imagem": "fotos/blusa_95.jpg",
+                "codigoBling": "466172",
+                "cor": "Preto",
+                "tamanho": "G",
+                "imagem": "fotos/blusa_96pre.jpg",
                 "vendido": false
             }
         ]
