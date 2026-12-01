@@ -1,18 +1,39 @@
 [
     {
-        "id": "431",
-        "nome": "Conjunto blusa e saia",
-        "por": "349,90",
-        "novidade": false,
+        "id": "432",
+        "nome": "Vestido midi",
+        "por": "299,90",
+        "novidade": true,
         "destaque": false,
         "vendido": false,
-        "ultimaPeca": true,
+        "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "461562",
-                "cor": "Bege",
+                "codigoBling": "464538",
+                "cor": "Vermelho",
+                "tamanho": "50",
+                "imagem": "fotos/vestido_177.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "464537",
+                "cor": "Vermelho",
+                "tamanho": "46",
+                "imagem": "fotos/vestido_177.jpg",
+                "vendido": true
+            },
+            {
+                "codigoBling": "464539",
+                "cor": "Vermelho",
                 "tamanho": "52",
-                "imagem": "fotos/conjunto_58.jpg",
+                "imagem": "fotos/vestido_177.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "464540",
+                "cor": "Vermelho",
+                "tamanho": "54",
+                "imagem": "fotos/vestido_177.jpg",
                 "vendido": false
             }
         ]
