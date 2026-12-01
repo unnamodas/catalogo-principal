@@ -1,25 +1,39 @@
 [
     {
-        "id": "439",
-        "nome": "Conjunto blusa e calça",
-        "por": "289,90",
-        "novidade": false,
-        "destaque": true,
+        "id": "440",
+        "nome": "Bermuda",
+        "por": "217,90",
+        "novidade": true,
+        "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "463546",
-                "cor": "Rosa",
-                "tamanho": "46",
-                "imagem": "fotos/conjunto_60ros.jpg",
+                "codigoBling": "465865",
+                "cor": "Preto",
+                "tamanho": "44",
+                "imagem": "fotos/bermuda_5.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "463548",
-                "cor": "Azul",
+                "codigoBling": "465866",
+                "cor": "Preto",
+                "tamanho": "46",
+                "imagem": "fotos/bermuda_5.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "465867",
+                "cor": "Preto",
+                "tamanho": "48",
+                "imagem": "fotos/bermuda_5.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "465868",
+                "cor": "Preto",
                 "tamanho": "50",
-                "imagem": "fotos/conjunto_60az.jpg",
+                "imagem": "fotos/bermuda_5.jpg",
                 "vendido": false
             }
         ]
