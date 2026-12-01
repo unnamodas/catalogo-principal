@@ -1,25 +1,25 @@
 [
     {
-        "id": "437",
-        "nome": "Regata",
-        "por": "99,90",
-        "novidade": true,
-        "destaque": false,
+        "id": "439",
+        "nome": "Conjunto blusa e calça",
+        "por": "289,90",
+        "novidade": false,
+        "destaque": true,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466803",
-                "cor": "Vermelho",
-                "tamanho": "Único",
-                "imagem": "fotos/blusa_64verm.jpg",
+                "codigoBling": "463546",
+                "cor": "Rosa",
+                "tamanho": "46",
+                "imagem": "fotos/conjunto_60ros.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466805",
-                "cor": "Amarelo",
-                "tamanho": "Único",
-                "imagem": "fotos/blusa_64ama.jpg",
+                "codigoBling": "463548",
+                "cor": "Azul",
+                "tamanho": "50",
+                "imagem": "fotos/conjunto_60az.jpg",
                 "vendido": false
             }
         ]
