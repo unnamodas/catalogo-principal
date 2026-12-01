@@ -1,18 +1,25 @@
 [
     {
-        "id": "441",
-        "nome": "Short saia",
-        "por": "159,90",
-        "novidade": true,
+        "id": "443",
+        "nome": "Blusa",
+        "por": "169,90",
+        "novidade": false,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "464446",
-                "cor": "Vermelho",
-                "tamanho": "G2",
-                "imagem": "fotos/shortsaia_8.jpg",
+                "codigoBling": "463861",
+                "cor": "Branco",
+                "tamanho": "G",
+                "imagem": "fotos/blusa_95.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "464347",
+                "cor": "Branco",
+                "tamanho": "GG",
+                "imagem": "fotos/blusa_95.jpg",
                 "vendido": false
             }
         ]
