@@ -1,32 +1,25 @@
 [
     {
-        "id": "436",
+        "id": "437",
         "nome": "Regata",
-        "por": "179,90",
+        "por": "99,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466587",
+                "codigoBling": "466803",
                 "cor": "Vermelho",
-                "tamanho": "44",
-                "imagem": "fotos/blusa_63verm.jpg",
+                "tamanho": "Único",
+                "imagem": "fotos/blusa_64verm.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466589",
-                "cor": "Vermelho",
-                "tamanho": "46",
-                "imagem": "fotos/blusa_63verm.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "466592",
-                "cor": "Vermelho",
-                "tamanho": "48",
-                "imagem": "fotos/blusa_63verm.jpg",
+                "codigoBling": "466805",
+                "cor": "Amarelo",
+                "tamanho": "Único",
+                "imagem": "fotos/blusa_64ama.jpg",
                 "vendido": false
             }
         ]
