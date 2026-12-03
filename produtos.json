@@ -1,39 +1,25 @@
 [
     {
-        "id": "447",
-        "nome": "Saia",
-        "por": "249,90",
+        "id": "449",
+        "nome": "Vestido longo",
+        "por": "379,90",
         "novidade": false,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": true,
         "variantes": [
             {
-                "codigoBling": "464525",
-                "cor": "Azul Marinho",
-                "tamanho": "52",
-                "imagem": "fotos/saia_9.jpg",
+                "codigoBling": "461348",
+                "cor": "Branco",
+                "tamanho": "48",
+                "imagem": "fotos/vestido_178.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "464522",
-                "cor": "Azul Marinho",
+                "codigoBling": "461347",
+                "cor": "Branco",
                 "tamanho": "46",
-                "imagem": "fotos/saia_9.jpg",
-                "vendido": true
-            },
-            {
-                "codigoBling": "464523",
-                "cor": "Azul Marinho",
-                "tamanho": "48",
-                "imagem": "fotos/saia_9.jpg",
-                "vendido": true
-            },
-            {
-                "codigoBling": "464524",
-                "cor": "Azul Marinho",
-                "tamanho": "50",
-                "imagem": "fotos/saia_9.jpg",
+                "imagem": "fotos/vestido_178.jpg",
                 "vendido": true
             }
         ]
