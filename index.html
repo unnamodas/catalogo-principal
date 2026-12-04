@@ -3151,8 +3151,8 @@
                 ${indicadoresHtml}${botoesNavegacaoHtml} <!-- 🟢 ADICIONE EXATAMENTE AQUI -->
             </div>
             <div class="product-info">
-                <!-- 🟢 TAG DE NOVIDADE AGORA FICA ACIMA DO TÍTULO! -->
-                ${isNovidade && !isVendido && !isCorAtualEsgotada ? '<span class="badge-novidade-above"><span class="sparkle-icon">✨</span> NOVIDADE</span>' : ''}
+                <!-- 🟢 TAG DE NOVIDADE AGORA APARECE SOMENTE NA ABA NOVIDADES! -->
+                ${statusFiltro === 'novidades' && isNovidade && !isVendido && !isCorAtualEsgotada ? '<span class="badge-novidade-above"><span class="sparkle-icon">✨</span> NOVIDADE</span>' : ''}
                 
                 <h3 class="product-title">
                     ${p.nome}
