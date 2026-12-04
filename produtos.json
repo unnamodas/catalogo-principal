@@ -1,32 +1,39 @@
 [
     {
-        "id": "457",
-        "nome": "Conjunto blusa e short",
-        "por": "389,90",
+        "id": "458",
+        "nome": "Blusa",
+        "por": "199,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467103",
+                "codigoBling": "467115",
                 "cor": "Amarelo",
                 "tamanho": "46",
-                "imagem": "fotos/conjunto_63ama.jpg",
+                "imagem": "fotos/blusa_100ama.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467104",
-                "cor": "Amarelo",
+                "codigoBling": "467116",
+                "cor": "Verde",
                 "tamanho": "48",
-                "imagem": "fotos/conjunto_63ama.jpg",
+                "imagem": "fotos/blusa_100verd.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467105",
-                "cor": "Laranja",
+                "codigoBling": "467117",
+                "cor": "Amarelo",
                 "tamanho": "50",
-                "imagem": "fotos/conjunto_63lar.jpg",
+                "imagem": "fotos/blusa_100ama.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467118",
+                "cor": "Verde",
+                "tamanho": "52",
+                "imagem": "fotos/blusa_100verd.jpg",
                 "vendido": false
             }
         ]
