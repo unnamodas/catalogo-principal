@@ -1,32 +1,32 @@
 [
     {
-        "id": "459",
-        "nome": "Macacão",
-        "por": "289,90",
+        "id": "460",
+        "nome": "Blusa",
+        "por": "179,90",
         "novidade": true,
-        "destaque": true,
+        "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467164",
-                "cor": "Vermelho",
-                "tamanho": "Único",
-                "imagem": "fotos/macacao_6verm.jpg",
+                "codigoBling": "467111",
+                "cor": "Amarelo",
+                "tamanho": "46",
+                "imagem": "fotos/blusa_101.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467162",
-                "cor": "Verde",
-                "tamanho": "Único",
-                "imagem": "fotos/macacao_6verd.jpg",
+                "codigoBling": "467112",
+                "cor": "Amarelo",
+                "tamanho": "48",
+                "imagem": "fotos/blusa_101.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467163",
-                "cor": "Preto",
-                "tamanho": "Único",
-                "imagem": "fotos/macacao_6pre.jpg",
+                "codigoBling": "467113",
+                "cor": "Amarelo",
+                "tamanho": "50",
+                "imagem": "fotos/blusa_101.jpg",
                 "vendido": false
             }
         ]
