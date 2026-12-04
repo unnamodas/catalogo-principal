@@ -1,7 +1,7 @@
 [
     {
-        "id": "455",
-        "nome": "Conjunto blusa e calça",
+        "id": "457",
+        "nome": "Conjunto blusa e short",
         "por": "389,90",
         "novidade": true,
         "destaque": false,
@@ -9,45 +9,24 @@
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467120",
-                "cor": "Vermelho",
+                "codigoBling": "467103",
+                "cor": "Amarelo",
                 "tamanho": "46",
-                "imagem": "fotos/conjunto_62verm.jpg",
+                "imagem": "fotos/conjunto_63ama.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467121",
-                "cor": "Branco",
-                "tamanho": "46",
-                "imagem": "fotos/conjunto_62bra.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467123",
-                "cor": "Branco",
+                "codigoBling": "467104",
+                "cor": "Amarelo",
                 "tamanho": "48",
-                "imagem": "fotos/conjunto_62bra.jpg",
+                "imagem": "fotos/conjunto_63ama.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467122",
-                "cor": "Vermelho",
-                "tamanho": "48",
-                "imagem": "fotos/conjunto_62verm.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467125",
-                "cor": "Branco",
+                "codigoBling": "467105",
+                "cor": "Laranja",
                 "tamanho": "50",
-                "imagem": "fotos/conjunto_62bra.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467124",
-                "cor": "Vermelho",
-                "tamanho": "50",
-                "imagem": "fotos/conjunto_62verm.jpg",
+                "imagem": "fotos/conjunto_63lar.jpg",
                 "vendido": false
             }
         ]
