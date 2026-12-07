@@ -1,32 +1,18 @@
 [
     {
-        "id": "468",
-        "nome": "Vestido",
-        "por": "289,90",
+        "id": "469",
+        "nome": "Vestido longo",
+        "por": "249,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467138",
-                "cor": "Amarelo",
-                "tamanho": "46",
-                "imagem": "fotos/vestido_184.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467139",
-                "cor": "Amarelo",
-                "tamanho": "48",
-                "imagem": "fotos/vestido_184.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467140",
-                "cor": "Amarelo",
-                "tamanho": "50",
-                "imagem": "fotos/vestido_184.jpg",
+                "codigoBling": "467168",
+                "cor": "Verde",
+                "tamanho": "Único",
+                "imagem": "fotos/vestido_185.jpg",
                 "vendido": false
             }
         ]
