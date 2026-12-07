@@ -1,18 +1,81 @@
 [
     {
-        "id": "470",
-        "nome": "Conjunto kimono e bermuda",
-        "por": "349,90",
+        "id": "471",
+        "nome": "Blusa",
+        "por": "149,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467143",
+                "codigoBling": "467004",
+                "cor": "Vermelho",
+                "tamanho": "46",
+                "imagem": "fotos/blusa_104verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467005",
+                "cor": "Verde",
+                "tamanho": "46",
+                "imagem": "fotos/blusa_104verd.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467007",
                 "cor": "Verde",
                 "tamanho": "48",
-                "imagem": "fotos/conjunto_65verd.jpg",
+                "imagem": "fotos/blusa_104verd.jpg",
+                "vendido": true
+            },
+            {
+                "codigoBling": "467006",
+                "cor": "Vermelho",
+                "tamanho": "48",
+                "imagem": "fotos/blusa_104verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467009",
+                "cor": "Verde",
+                "tamanho": "50",
+                "imagem": "fotos/blusa_104verd.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467008",
+                "cor": "Vermelho",
+                "tamanho": "50",
+                "imagem": "fotos/blusa_104verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467011",
+                "cor": "Verde",
+                "tamanho": "52",
+                "imagem": "fotos/blusa_104verd.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467010",
+                "cor": "Vermelho",
+                "tamanho": "52",
+                "imagem": "fotos/blusa_104verm.jpg",
+                "vendido": true
+            },
+            {
+                "codigoBling": "467013",
+                "cor": "Verde",
+                "tamanho": "54",
+                "imagem": "fotos/blusa_104verd.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467012",
+                "cor": "Vermelho",
+                "tamanho": "54",
+                "imagem": "fotos/blusa_104verm.jpg",
                 "vendido": false
             }
         ]
