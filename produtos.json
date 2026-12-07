@@ -1,81 +1,39 @@
 [
     {
-        "id": "471",
-        "nome": "Blusa",
-        "por": "149,90",
+        "id": "473",
+        "nome": "Vestido",
+        "por": "299,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467004",
+                "codigoBling": "464538",
+                "cor": "Vermelho",
+                "tamanho": "50",
+                "imagem": "fotos/vestido_166.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "464537",
                 "cor": "Vermelho",
                 "tamanho": "46",
-                "imagem": "fotos/blusa_104verm.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467005",
-                "cor": "Verde",
-                "tamanho": "46",
-                "imagem": "fotos/blusa_104verd.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467007",
-                "cor": "Verde",
-                "tamanho": "48",
-                "imagem": "fotos/blusa_104verd.jpg",
+                "imagem": "fotos/vestido_166.jpg",
                 "vendido": true
             },
             {
-                "codigoBling": "467006",
-                "cor": "Vermelho",
-                "tamanho": "48",
-                "imagem": "fotos/blusa_104verm.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467009",
-                "cor": "Verde",
-                "tamanho": "50",
-                "imagem": "fotos/blusa_104verd.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467008",
-                "cor": "Vermelho",
-                "tamanho": "50",
-                "imagem": "fotos/blusa_104verm.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467011",
-                "cor": "Verde",
-                "tamanho": "52",
-                "imagem": "fotos/blusa_104verd.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467010",
+                "codigoBling": "464539",
                 "cor": "Vermelho",
                 "tamanho": "52",
-                "imagem": "fotos/blusa_104verm.jpg",
+                "imagem": "fotos/vestido_166.jpg",
                 "vendido": true
             },
             {
-                "codigoBling": "467013",
-                "cor": "Verde",
-                "tamanho": "54",
-                "imagem": "fotos/blusa_104verd.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467012",
+                "codigoBling": "464540",
                 "cor": "Vermelho",
                 "tamanho": "54",
-                "imagem": "fotos/blusa_104verm.jpg",
+                "imagem": "fotos/vestido_166.jpg",
                 "vendido": false
             }
         ]
