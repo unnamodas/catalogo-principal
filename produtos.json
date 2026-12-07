@@ -1,32 +1,39 @@
 [
     {
-        "id": "461",
+        "id": "462",
         "nome": "Vestido midi",
-        "por": "249,90",
+        "por": "199,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467158",
-                "cor": "Vermelho",
+                "codigoBling": "465918",
+                "cor": "Branco",
                 "tamanho": "Único",
-                "imagem": "fotos/vestido_180verm.jpg",
+                "imagem": "fotos/vestido_181bra.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467160",
-                "cor": "Vermelho",
-                "tamanho": "52",
-                "imagem": "fotos/vestido_180verm.jpg",
+                "codigoBling": "467166",
+                "cor": "Azul Bebê",
+                "tamanho": "Único",
+                "imagem": "fotos/vestido_181az.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467159",
+                "codigoBling": "467165",
+                "cor": "Bordô",
+                "tamanho": "Único",
+                "imagem": "fotos/vestido_181bor.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "465917",
                 "cor": "Preto",
                 "tamanho": "Único",
-                "imagem": "fotos/vestido_180pre.jpg",
+                "imagem": "fotos/vestido_181pre.jpg",
                 "vendido": false
             }
         ]
