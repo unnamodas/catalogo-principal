@@ -1,25 +1,32 @@
 [
     {
-        "id": "467",
-        "nome": "Conjunto blusa e bermuda",
-        "por": "359,90",
+        "id": "468",
+        "nome": "Vestido",
+        "por": "289,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467146",
-                "cor": "Azul",
+                "codigoBling": "467138",
+                "cor": "Amarelo",
                 "tamanho": "46",
-                "imagem": "fotos/conjunto_64.jpg",
+                "imagem": "fotos/vestido_184.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467147",
-                "cor": "Azul",
+                "codigoBling": "467139",
+                "cor": "Amarelo",
                 "tamanho": "48",
-                "imagem": "fotos/conjunto_64.jpg",
+                "imagem": "fotos/vestido_184.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467140",
+                "cor": "Amarelo",
+                "tamanho": "50",
+                "imagem": "fotos/vestido_184.jpg",
                 "vendido": false
             }
         ]
