@@ -1,53 +1,25 @@
 [
     {
-        "id": "466",
-        "nome": "Vestido longo",
-        "por": "289,90",
+        "id": "467",
+        "nome": "Conjunto blusa e bermuda",
+        "por": "359,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467138",
-                "cor": "Amarelo",
+                "codigoBling": "467146",
+                "cor": "Azul",
                 "tamanho": "46",
-                "imagem": "fotos/vestido_183.jpg",
+                "imagem": "fotos/conjunto_64.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467138",
-                "cor": "Amarelo",
-                "tamanho": "46",
-                "imagem": "fotos/vestido_183ft2.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467139",
-                "cor": "Amarelo",
+                "codigoBling": "467147",
+                "cor": "Azul",
                 "tamanho": "48",
-                "imagem": "fotos/vestido_183.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467139",
-                "cor": "Amarelo",
-                "tamanho": "48",
-                "imagem": "fotos/vestido_183ft2.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467140",
-                "cor": "Amarelo",
-                "tamanho": "50",
-                "imagem": "fotos/vestido_183.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467140",
-                "cor": "Amarelo",
-                "tamanho": "50",
-                "imagem": "fotos/vestido_183ft2.jpg",
+                "imagem": "fotos/conjunto_64.jpg",
                 "vendido": false
             }
         ]
