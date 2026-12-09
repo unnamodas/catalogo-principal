@@ -1,18 +1,18 @@
 [
     {
-        "id": "479",
-        "nome": "Blusa",
-        "por": "239,90",
+        "id": "480",
+        "nome": "Vestido longo",
+        "por": "329,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466933",
+                "codigoBling": "467244",
                 "cor": "Vermelho",
-                "tamanho": "48",
-                "imagem": "fotos/blusa_106verm.jpg",
+                "tamanho": "52",
+                "imagem": "fotos/vestido_189.jpg",
                 "vendido": false
             }
         ]
