@@ -1,32 +1,25 @@
 [
     {
-        "id": "476",
-        "nome": "Vestido midi",
-        "por": "389,90",
+        "id": "477",
+        "nome": "Blusa",
+        "por": "229,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467248",
-                "cor": "Bege",
-                "tamanho": "48",
-                "imagem": "fotos/vestido_168beg.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467246",
-                "cor": "Azul Claro",
+                "codigoBling": "466929",
+                "cor": "Vermelho",
                 "tamanho": "46",
-                "imagem": "fotos/vestido_168az.jpg",
+                "imagem": "fotos/blusa_105verm.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "467247",
-                "cor": "Azul Claro",
+                "codigoBling": "466930",
+                "cor": "Preto",
                 "tamanho": "48",
-                "imagem": "fotos/vestido_168az.jpg",
+                "imagem": "fotos/blusa_105pre.jpg",
                 "vendido": false
             }
         ]
