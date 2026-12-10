@@ -1,39 +1,18 @@
 [
     {
-        "id": "482",
-        "nome": "Chemise",
-        "por": "289,90",
+        "id": "483",
+        "nome": "Conjunto blusa e calça",
+        "por": "389,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467218",
-                "cor": "Marrom",
-                "tamanho": "P",
-                "imagem": "fotos/vestido_191mar.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467219",
-                "cor": "Marrom",
-                "tamanho": "M",
-                "imagem": "fotos/vestido_191mar.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467221",
-                "cor": "Preto",
-                "tamanho": "GG",
-                "imagem": "fotos/vestido_191pre.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467220",
-                "cor": "Preto",
-                "tamanho": "G",
-                "imagem": "fotos/vestido_191pre.jpg",
+                "codigoBling": "467200",
+                "cor": "Azul Marinho",
+                "tamanho": "46",
+                "imagem": "fotos/conjunto_66.jpg",
                 "vendido": false
             }
         ]
