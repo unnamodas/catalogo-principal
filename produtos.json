@@ -1,6 +1,6 @@
 [
     {
-        "id": "481",
+        "id": "482",
         "nome": "Chemise",
         "por": "289,90",
         "novidade": true,
@@ -9,52 +9,31 @@
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467228",
-                "cor": "Vermelho",
-                "tamanho": "G",
-                "imagem": "fotos/vestido_190verm.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467226",
-                "cor": "Verde",
-                "tamanho": "G",
-                "imagem": "fotos/vestido_190verd.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467227",
-                "cor": "Azul Marinho",
-                "tamanho": "G",
-                "imagem": "fotos/vestido_190az.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467229",
-                "cor": "Verde",
-                "tamanho": "GG",
-                "imagem": "fotos/vestido_190verd.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467225",
-                "cor": "Vermelho",
-                "tamanho": "M",
-                "imagem": "fotos/vestido_190verm.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467224",
-                "cor": "Azul Marinho",
-                "tamanho": "M",
-                "imagem": "fotos/vestido_190az.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467223",
-                "cor": "Verde",
+                "codigoBling": "467218",
+                "cor": "Marrom",
                 "tamanho": "P",
-                "imagem": "fotos/vestido_190verd.jpg",
+                "imagem": "fotos/vestido_191mar.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467219",
+                "cor": "Marrom",
+                "tamanho": "M",
+                "imagem": "fotos/vestido_191mar.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467221",
+                "cor": "Preto",
+                "tamanho": "GG",
+                "imagem": "fotos/vestido_191pre.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467220",
+                "cor": "Preto",
+                "tamanho": "G",
+                "imagem": "fotos/vestido_191pre.jpg",
                 "vendido": false
             }
         ]
