@@ -1,18 +1,60 @@
 [
     {
-        "id": "480",
-        "nome": "Vestido longo",
-        "por": "329,90",
+        "id": "481",
+        "nome": "Chemise",
+        "por": "289,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467244",
+                "codigoBling": "467228",
                 "cor": "Vermelho",
-                "tamanho": "52",
-                "imagem": "fotos/vestido_189.jpg",
+                "tamanho": "G",
+                "imagem": "fotos/vestido_190verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467226",
+                "cor": "Verde",
+                "tamanho": "G",
+                "imagem": "fotos/vestido_190verd.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467227",
+                "cor": "Azul Marinho",
+                "tamanho": "G",
+                "imagem": "fotos/vestido_190az.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467229",
+                "cor": "Verde",
+                "tamanho": "GG",
+                "imagem": "fotos/vestido_190verd.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467225",
+                "cor": "Vermelho",
+                "tamanho": "M",
+                "imagem": "fotos/vestido_190verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467224",
+                "cor": "Azul Marinho",
+                "tamanho": "M",
+                "imagem": "fotos/vestido_190az.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467223",
+                "cor": "Verde",
+                "tamanho": "P",
+                "imagem": "fotos/vestido_190verd.jpg",
                 "vendido": false
             }
         ]
