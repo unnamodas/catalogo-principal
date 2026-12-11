@@ -1,18 +1,18 @@
 [
     {
-        "id": "488",
+        "id": "489",
         "nome": "Vestido midi",
-        "por": "389,90",
+        "por": "189,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467238",
-                "cor": "Bege",
-                "tamanho": "50",
-                "imagem": "fotos/vestido_196.jpg",
+                "codigoBling": "467235",
+                "cor": "Verde",
+                "tamanho": "52",
+                "imagem": "fotos/vestido_197.jpg",
                 "vendido": false
             }
         ]
