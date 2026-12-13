@@ -1,25 +1,32 @@
 [
     {
-        "id": "497",
-        "nome": "Conjunto blusa e bermuda",
+        "id": "498",
+        "nome": "Conjunto blusa e calça",
         "por": "289,90",
         "novidade": true,
-        "destaque": false,
+        "destaque": true,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "464468",
-                "cor": "Vermelho",
-                "tamanho": "46",
-                "imagem": "fotos/conjunto_67.jpg",
+                "codigoBling": "466660",
+                "cor": "Branco",
+                "tamanho": "G1",
+                "imagem": "fotos/conjunto_68bra.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "464469",
-                "cor": "Vermelho",
-                "tamanho": "48",
-                "imagem": "fotos/conjunto_67.jpg",
+                "codigoBling": "466659",
+                "cor": "Azul",
+                "tamanho": "G1",
+                "imagem": "fotos/conjunto_68az.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466661",
+                "cor": "Azul",
+                "tamanho": "G2",
+                "imagem": "fotos/conjunto_68az.jpg",
                 "vendido": false
             }
         ]
