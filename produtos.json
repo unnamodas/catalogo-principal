@@ -1,46 +1,18 @@
 [
     {
-        "id": "500",
-        "nome": "Regata",
-        "por": "139,90",
-        "novidade": true,
-        "destaque": false,
+        "id": "501",
+        "nome": "Macaquinho",
+        "por": "159,90",
+        "novidade": false,
+        "destaque": true,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "467212",
-                "cor": "Branco",
-                "tamanho": "M",
-                "imagem": "fotos/blusa_107bra.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "456304",
-                "cor": "Amarelo",
-                "tamanho": "M",
-                "imagem": "fotos/blusa_107ama.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467214",
-                "cor": "Branco",
-                "tamanho": "P",
-                "imagem": "fotos/blusa_107bra.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "456305",
-                "cor": "Amarelo",
-                "tamanho": "G",
-                "imagem": "fotos/blusa_107ama.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "467213",
-                "cor": "Amarelo",
-                "tamanho": "GG",
-                "imagem": "fotos/blusa_107ama.jpg",
+                "codigoBling": "464405",
+                "cor": "Vermelho",
+                "tamanho": "G1",
+                "imagem": "fotos/macaquinho_4.jpg",
                 "vendido": false
             }
         ]
