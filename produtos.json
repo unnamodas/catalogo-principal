@@ -1,32 +1,53 @@
 [
     {
-        "id": "502",
-        "nome": "Colete",
-        "por": "159,90",
-        "novidade": false,
+        "id": "504",
+        "nome": "Short saia",
+        "por": "169,90",
+        "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466075",
+                "codigoBling": "466942",
                 "cor": "Vermelho",
-                "tamanho": "G2",
-                "imagem": "fotos/colete_5verm.jpg",
+                "tamanho": "46",
+                "imagem": "fotos/shortsaia_10verm.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466076",
-                "cor": "Amarelo",
-                "tamanho": "G2",
-                "imagem": "fotos/colete_5ama.jpg",
+                "codigoBling": "466943",
+                "cor": "Branco",
+                "tamanho": "46",
+                "imagem": "fotos/shortsaia_10bra.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "465999",
-                "cor": "Azul",
-                "tamanho": "G1",
-                "imagem": "fotos/colete_5az.jpg",
+                "codigoBling": "466941",
+                "cor": "Branco",
+                "tamanho": "48",
+                "imagem": "fotos/shortsaia_10bra.jpg",
+                "vendido": true
+            },
+            {
+                "codigoBling": "466940",
+                "cor": "Vermelho",
+                "tamanho": "48",
+                "imagem": "fotos/shortsaia_10verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466945",
+                "cor": "Branco",
+                "tamanho": "50",
+                "imagem": "fotos/shortsaia_10bra.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466944",
+                "cor": "Vermelho",
+                "tamanho": "50",
+                "imagem": "fotos/shortsaia_10verm.jpg",
                 "vendido": false
             }
         ]
