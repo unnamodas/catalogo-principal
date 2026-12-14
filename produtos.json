@@ -1,18 +1,46 @@
 [
     {
-        "id": "499",
-        "nome": "Vestido midi",
-        "por": "219,90",
+        "id": "500",
+        "nome": "Regata",
+        "por": "139,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "465511",
-                "cor": "Bege",
-                "tamanho": "Único",
-                "imagem": "fotos/vestido_201.jpg",
+                "codigoBling": "467212",
+                "cor": "Branco",
+                "tamanho": "M",
+                "imagem": "fotos/blusa_107bra.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "456304",
+                "cor": "Amarelo",
+                "tamanho": "M",
+                "imagem": "fotos/blusa_107ama.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467214",
+                "cor": "Branco",
+                "tamanho": "P",
+                "imagem": "fotos/blusa_107bra.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "456305",
+                "cor": "Amarelo",
+                "tamanho": "G",
+                "imagem": "fotos/blusa_107ama.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "467213",
+                "cor": "Amarelo",
+                "tamanho": "GG",
+                "imagem": "fotos/blusa_107ama.jpg",
                 "vendido": false
             }
         ]
