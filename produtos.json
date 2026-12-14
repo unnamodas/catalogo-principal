@@ -1,25 +1,39 @@
 [
     {
-        "id": "505",
-        "nome": "Macaquinho",
-        "por": "249,90",
-        "novidade": false,
+        "id": "507",
+        "nome": "Calça reta",
+        "por": "289,90",
+        "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "464759",
-                "cor": "Preto",
+                "codigoBling": "466501",
+                "cor": "Bege",
                 "tamanho": "46",
-                "imagem": "fotos/conjunto_69.jpg",
+                "imagem": "fotos/calca_22beg.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "464760",
-                "cor": "Preto",
+                "codigoBling": "466502",
+                "cor": "Amarelo",
                 "tamanho": "48",
-                "imagem": "fotos/conjunto_69.jpg",
+                "imagem": "fotos/calca_22ama.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466503",
+                "cor": "Bege",
+                "tamanho": "50",
+                "imagem": "fotos/calca_22beg.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466504",
+                "cor": "Amarelo",
+                "tamanho": "52",
+                "imagem": "fotos/calca_22ama.jpg",
                 "vendido": false
             }
         ]
