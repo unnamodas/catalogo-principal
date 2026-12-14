@@ -1,39 +1,39 @@
 [
     {
-        "id": "507",
-        "nome": "Calça reta",
-        "por": "289,90",
+        "id": "508",
+        "nome": "Blusa",
+        "por": "179,90",
         "novidade": true,
         "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466501",
+                "codigoBling": "466514",
                 "cor": "Bege",
                 "tamanho": "46",
-                "imagem": "fotos/calca_22beg.jpg",
+                "imagem": "fotos/blusa_108beg.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466502",
+                "codigoBling": "466515",
                 "cor": "Amarelo",
-                "tamanho": "48",
-                "imagem": "fotos/calca_22ama.jpg",
+                "tamanho": "46",
+                "imagem": "fotos/blusa_108ama.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466503",
+                "codigoBling": "466516",
                 "cor": "Bege",
                 "tamanho": "50",
-                "imagem": "fotos/calca_22beg.jpg",
+                "imagem": "fotos/blusa_108beg.jpg",
                 "vendido": false
             },
             {
-                "codigoBling": "466504",
+                "codigoBling": "466517",
                 "cor": "Amarelo",
                 "tamanho": "52",
-                "imagem": "fotos/calca_22ama.jpg",
+                "imagem": "fotos/blusa_108ama.jpg",
                 "vendido": false
             }
         ]
