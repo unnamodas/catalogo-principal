@@ -1,18 +1,32 @@
 [
     {
-        "id": "501",
-        "nome": "Macaquinho",
+        "id": "502",
+        "nome": "Colete",
         "por": "159,90",
         "novidade": false,
-        "destaque": true,
+        "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "464405",
+                "codigoBling": "466075",
                 "cor": "Vermelho",
+                "tamanho": "G2",
+                "imagem": "fotos/colete_5verm.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "466076",
+                "cor": "Amarelo",
+                "tamanho": "G2",
+                "imagem": "fotos/colete_5ama.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "465999",
+                "cor": "Azul",
                 "tamanho": "G1",
-                "imagem": "fotos/macaquinho_4.jpg",
+                "imagem": "fotos/colete_5az.jpg",
                 "vendido": false
             }
         ]
