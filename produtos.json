@@ -1,32 +1,18 @@
 [
     {
-        "id": "498",
-        "nome": "Conjunto blusa e calça",
-        "por": "289,90",
+        "id": "499",
+        "nome": "Vestido midi",
+        "por": "219,90",
         "novidade": true,
-        "destaque": true,
+        "destaque": false,
         "vendido": false,
         "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "466660",
-                "cor": "Branco",
-                "tamanho": "G1",
-                "imagem": "fotos/conjunto_68bra.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "466659",
-                "cor": "Azul",
-                "tamanho": "G1",
-                "imagem": "fotos/conjunto_68az.jpg",
-                "vendido": false
-            },
-            {
-                "codigoBling": "466661",
-                "cor": "Azul",
-                "tamanho": "G2",
-                "imagem": "fotos/conjunto_68az.jpg",
+                "codigoBling": "465511",
+                "cor": "Bege",
+                "tamanho": "Único",
+                "imagem": "fotos/vestido_201.jpg",
                 "vendido": false
             }
         ]
