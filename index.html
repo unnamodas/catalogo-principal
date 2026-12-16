@@ -687,6 +687,40 @@
             animation: glow-pulse 2.5s ease-in-out infinite;
         }
 
+        /* 🟢 TAGS DE NATAL E RÉVEILLON POR COR */
+        .badges-temporada {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+
+        .badge-temporada {
+            display: inline-block;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 8px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .badge-natal {
+            background: linear-gradient(135deg, #b3261e, #276b3c);
+            box-shadow: 0 3px 10px rgba(179, 38, 30, 0.18);
+        }
+
+        .badge-reveillon {
+            background: linear-gradient(135deg, #b8962e, #f2f2f2);
+            color: #3d3210;
+            border-color: rgba(184, 150, 46, 0.55);
+            box-shadow: 0 3px 10px rgba(184, 150, 46, 0.18);
+        }
+
         /* 🟢 MOTORES DAS ANIMAÇÕES (Caso você tenha apagado) */
         .sparkle-icon {
             display: inline-block;
@@ -1978,6 +2012,150 @@
         #status-liquidacao {
             display: none !important;
         }
+
+        /* 🟢 BANNER DE CAMPANHA: FESTAS DE FIM DE ANO */
+        .campaign-banner {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            max-width: 1400px;
+            min-height: 250px;
+            margin: 0 auto 34px;
+            padding: 42px 58px;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 78% 22%, rgba(255, 239, 161, 0.38), transparent 8%),
+                radial-gradient(circle at 91% 68%, rgba(255, 255, 255, 0.2), transparent 12%),
+                radial-gradient(circle at 45% 115%, rgba(210, 164, 53, 0.3), transparent 30%),
+                linear-gradient(115deg, #390d18 0%, #8d171f 43%, #b52b24 65%, #17422e 100%);
+            border: 1px solid rgba(239, 207, 111, 0.7);
+            border-bottom: 5px solid #d6b34b;
+            box-shadow: 0 16px 42px rgba(67, 15, 24, 0.27), inset 0 0 45px rgba(255, 224, 135, 0.08);
+        }
+
+        .campaign-banner::before,
+        .campaign-banner::after {
+            content: '';
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .campaign-banner::before {
+            width: 230px;
+            height: 230px;
+            right: 8%;
+            top: -108px;
+            border-color: rgba(247, 218, 123, 0.55);
+            box-shadow: 0 0 0 12px rgba(247, 218, 123, 0.05), 0 0 42px rgba(247, 218, 123, 0.24);
+        }
+
+        .campaign-banner::after {
+            width: 340px;
+            height: 340px;
+            right: -70px;
+            bottom: -235px;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .campaign-banner-content::before {
+            content: '✦  ✧  ✦';
+            display: block;
+            margin-bottom: 12px;
+            color: #f4d77c;
+            font-size: 16px;
+            letter-spacing: 0.45em;
+            text-shadow: 0 0 12px rgba(255, 224, 126, 0.8);
+        }
+
+        .campaign-banner-content {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+        }
+
+        .campaign-banner-kicker {
+            margin-bottom: 8px;
+            color: #f8e4a2;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(255, 231, 139, 0.45);
+        }
+
+        .campaign-banner h1 {
+            margin-bottom: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 54px);
+            font-weight: 600;
+            line-height: 0.98;
+            letter-spacing: 0.02em;
+            text-shadow: 0 3px 18px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 220, 119, 0.22);
+        }
+
+        .campaign-banner p {
+            max-width: 560px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .campaign-banner-action {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 190px;
+            padding: 14px 22px;
+            color: #3d1717;
+            background: linear-gradient(135deg, #fff4c7 0%, #dcb65a 48%, #fff0a8 100%);
+            border: 1px solid #fff3b2;
+            border-radius: 50px;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.24), 0 0 18px rgba(255, 222, 112, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .campaign-banner-action:hover {
+            color: #3d1717;
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.28), 0 0 24px rgba(255, 222, 112, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        @media (max-width: 768px) {
+            .campaign-banner {
+                min-height: 320px;
+                margin-bottom: 25px;
+                padding: 30px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+            }
+
+            .campaign-banner h1 {
+                font-size: 39px;
+            }
+
+            .campaign-banner p {
+                font-size: 12px;
+            }
+
+            .campaign-banner-action {
+                width: 100%;
+            }
+        }
     </style>
     <!-- Importando o Firebase (Versão Modular) -->
     <!-- Importando o Firebase (Versão Modular) -->
@@ -2043,6 +2221,16 @@
 
 
     </header>
+
+    <section class="campaign-banner" aria-label="Campanha de festas de fim de ano">
+        <div class="campaign-banner-content">
+            <div class="campaign-banner-kicker">Coleção especial UNNA</div>
+            <h1>Festas de fim de ano</h1>
+            <p>Looks de fim de ano para você brilhar, comemorar e aproveitar cada momento!</p>
+        </div>
+        <a class="campaign-banner-action" href="#product-grid" onclick="mostrarFestasFimDeAno(); return false;">Ver
+            looks</a>
+    </section>
 
     <div class="container">
         <!-- Removido o padding-top excessivo daqui, já que os botões subiram -->
@@ -2189,6 +2377,8 @@
 
                     const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("Olá, UNNA! Quero garantir a oferta: " + p.nome + " (Tam: " + tamanhosTexto + ") por R$ " + p.por + " na liquidação!")}`;
 
+                    const etiquetasTemporada = gerarEtiquetasTemporada(p);
+
                     card.innerHTML = `
                     <div class="product-image-container" onclick="abrirModal('${p.id}')" style="cursor: zoom-in;">
                         ${!produtoTotalmenteEsgotado && p.desconto > 0 ? `<span class="badge badge-discount">-${p.desconto}%</span>` : ''}
@@ -2203,6 +2393,7 @@
                         </div>
                     </div>
                     <div class="product-info">
+                        ${etiquetasTemporada}
                         <h3 class="product-title">${p.nome}</h3>
                         
                         <!-- Preços contendo o valor de risco (de) e o valor atual -->
@@ -2222,7 +2413,7 @@
                         <div style="margin-top: auto;">
                             ${produtoTotalmenteEsgotado ?
                             '<button class="btn-whatsapp btn-sold" disabled>Indisponível</button>' :
-                            `<a href="${linkWhats}" target="_blank" class="btn-whatsapp" style="background-color: #d93025; border-color: #d93025;">Comprar</a>`
+                            `<a href="${linkWhats}" target="_blank" class="btn-whatsapp" style="background-color: #d93025; border-color: #d93025;">Quero esse look</a>`
                         }
                         </div>
                     </div>
@@ -2260,6 +2451,24 @@
                 return valorInteiro + ',90';
             }
 
+            function gerarEtiquetasTemporada(produto) {
+                const variantesDisponiveis = (produto.variantes || []).filter(v => !v.vendido);
+                const temNatal = variantesDisponiveis.some(v => {
+                    const cor = String(v.cor || '').toLowerCase();
+                    return cor.includes('vermelho') || cor.includes('verde');
+                });
+                const temReveillon = variantesDisponiveis.some(v => {
+                    const cor = String(v.cor || '').toLowerCase();
+                    return cor.includes('branco');
+                });
+
+                let etiquetas = '';
+                if (temNatal) etiquetas += '<span class="badge-temporada badge-natal">NATAL</span>';
+                if (temReveillon) etiquetas += '<span class="badge-temporada badge-reveillon">RÉVEILLON</span>';
+
+                return etiquetas ? `<div class="badges-temporada">${etiquetas}</div>` : '';
+            }
+
             function calcularParcelamento(valorStr) {
                 // Converte o valor em texto "199,90" para número decimal
                 let valorNum = parseFloat(valorStr.replace('.', '').replace(',', '.'));
@@ -2288,6 +2497,7 @@
             let corAtual = 'Todas';
             let termoPesquisa = '';
             let statusFiltro = 'todos';
+            let filtroDestaque = false;
             let produtosFiltradosGlobais = [];
 
             window.estadoVariantes = {};
@@ -2813,10 +3023,39 @@
             }
 
             function filtrarStatus(status) {
+                filtroDestaque = false;
                 statusFiltro = status;
                 document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
                 document.getElementById(`status-${status}`).classList.add('active');
                 atualizarFiltrosERenderizar();
+            }
+
+            function mostrarFestasFimDeAno() {
+                if (modoLiquidacao) {
+                    modoLiquidacao = false;
+                    document.getElementById('categories-tabs').style.display = 'flex';
+                    document.getElementById('colors-tabs').parentElement.style.display = 'flex';
+                    document.getElementById('sizes-tabs').parentElement.style.display = 'flex';
+                    document.getElementById('status-liquidacao').classList.remove('active');
+                }
+
+                filtroDestaque = true;
+                statusFiltro = 'todos';
+                categoriaAtual = 'Todos';
+                tamanhoAtual = 'Todos';
+                subTamanhoAtual = 'Todos';
+                corAtual = 'Todas';
+                termoPesquisa = '';
+
+                document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('status-todos').classList.add('active');
+                document.querySelectorAll('#categories-tabs button, #colors-tabs button, #sizes-tabs button, #sub-sizes-tabs button')
+                    .forEach(btn => btn.classList.remove('active'));
+
+                atualizarFiltrosERenderizar();
+                setTimeout(() => {
+                    document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
             }
 
             function atualizarFiltrosERenderizar() {
@@ -2865,7 +3104,13 @@
                         (statusFiltro === 'novidades' && (p.novidade === true || String(p.novidade).toLowerCase() === 'true' || p.Novidade === true || String(p.Novidade).toLowerCase() === 'true')); const matchesPesquisa = p.nome.toLowerCase().includes(termoPesquisa.toLowerCase()) ||
                             p.variantes.some(v => v.tamanho.toLowerCase().includes(termoPesquisa.toLowerCase()) || v.cor.toLowerCase().includes(termoPesquisa.toLowerCase()));
 
-                    return matchesCategoria && matchesTamanho && matchesCor && matchesPesquisa && matchesStatus;
+                    const matchesDestaque = !filtroDestaque ||
+                        p.destaque === true ||
+                        String(p.destaque).toLowerCase() === 'true' ||
+                        p.Destaque === true ||
+                        String(p.Destaque).toLowerCase() === 'true';
+
+                    return matchesCategoria && matchesTamanho && matchesCor && matchesPesquisa && matchesStatus && matchesDestaque;
                 });
                 // 🟢 Ordenação inteligente: Novidades por maior ID; nas demais abas, Destaque sempre no topo
                 produtosFiltradosGlobais.sort((a, b) => {
@@ -3002,7 +3247,7 @@
                 const btnContainer = document.getElementById(`btn-container-${produtoId}`);
                 if (btnContainer && !produto.vendido) {
                     const mensagemWhats = encodeURIComponent(`Olá, UNNA! Amei o "${produto.nome}" na cor ${corObj.corOriginal} (Tamanhos: ${stringTamanhosDaCor}) do catálogo. Gostaria de verificar a disponibilidade para compra!`);
-                    btnContainer.innerHTML = `<a id="btn-compra-${produtoId}" href="https://wa.me/${WHATSAPP_NUMERO}?text=${mensagemWhats}" target="_blank" class="btn-whatsapp">Comprar</a>`;
+                    btnContainer.innerHTML = `<a id="btn-compra-${produtoId}" href="https://wa.me/${WHATSAPP_NUMERO}?text=${mensagemWhats}" target="_blank" class="btn-whatsapp">Quero esse look</a>`;
                 }
 
                 iniciarCarrosselAutomatico(produtoId);
@@ -3124,6 +3369,7 @@
                     let isVendido = (p.vendido === true || String(p.vendido).toLowerCase() === "true");
                     let isNovidade = (p.novidade === true || String(p.novidade).toLowerCase() === "true" || p.Novidade === true || String(p.Novidade).toLowerCase() === "true");
                     let isUltimaPeca = (p.ultimaPeca === true || String(p.ultimaPeca).toLowerCase() === "true" || p.UltimaPeca === true || String(p.UltimaPeca).toLowerCase() === "true");
+                    let etiquetasTemporada = gerarEtiquetasTemporada(p);
 
                     // 🟢 CORREÇÃO: Verifica dinamicamente se a PRIMEIRA foto que aparece pertence a uma cor esgotada
                     let fotoInicialUrl = fotosParaCarrossel[window.estadoFotosCard[p.id] || 0];
@@ -3153,6 +3399,7 @@
             <div class="product-info">
                 <!-- 🟢 TAG DE NOVIDADE AGORA APARECE SOMENTE NA ABA NOVIDADES! -->
                 ${statusFiltro === 'novidades' && isNovidade && !isVendido && !isCorAtualEsgotada ? '<span class="badge-novidade-above"><span class="sparkle-icon">✨</span> NOVIDADE</span>' : ''}
+                ${!isVendido && !isCorAtualEsgotada ? etiquetasTemporada : ''}
                 
                 <h3 class="product-title">
                     ${p.nome}
@@ -3177,7 +3424,7 @@
                         <div id="btn-container-${p.id}">
                             ${isVendido ?
                             '<button class="btn-whatsapp btn-sold" disabled>Indisponível</button>' :
-                            `<a id="btn-compra-${p.id}" href="${linkWhats}" target="_blank" class="btn-whatsapp">Comprar</a>`
+                            `<a id="btn-compra-${p.id}" href="${linkWhats}" target="_blank" class="btn-whatsapp">Quero esse look</a>`
                         }
                         </div>
                     </div>
@@ -3320,7 +3567,7 @@
                     modalBadgeSold.style.display = 'none';
                     const mensagemWhats = encodeURIComponent(`Olá, UNNA! Amei o "${produto.nome}" na cor ${corObj.corOriginal} (Tamanhos disponíveis: ${stringTamanhosAtual}) do catálogo. Gostaria de verificar a disponibilidade para compra!`);
                     const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${mensagemWhats}`;
-                    modalBtnContainer.innerHTML = `<a href="${linkWhats}" target="_blank" class="modal-btn-whatsapp">COMPRAR AGORA NO WHATSAPP</a>`;
+                    modalBtnContainer.innerHTML = `<a href="${linkWhats}" target="_blank" class="modal-btn-whatsapp">QUERO ESSE LOOK</a>`;
                 }
 
                 modal.classList.add('show');
@@ -3391,7 +3638,7 @@
                     } else {
                         const mensagemWhats = encodeURIComponent(`Olá, UNNA! Amei o "${produto.nome}" na cor ${corDaNovaFoto.corOriginal} (Tamanhos disponíveis: ${stringTamanhosAtual}) do catálogo. Gostaria de verificar a disponibilidade para compra!`);
                         const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${mensagemWhats}`;
-                        modalBtnContainer.innerHTML = `<a href="${linkWhats}" target="_blank" class="modal-btn-whatsapp">COMPRAR AGORA NO WHATSAPP</a>`;
+                        modalBtnContainer.innerHTML = `<a href="${linkWhats}" target="_blank" class="modal-btn-whatsapp">QUERO ESSE LOOK</a>`;
                     }
                 }
 
