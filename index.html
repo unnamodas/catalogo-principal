@@ -2136,24 +2136,41 @@
 
         @media (max-width: 768px) {
             .campaign-banner {
-                min-height: 320px;
-                margin-bottom: 25px;
-                padding: 30px 24px;
+                min-height: 218px;
+                margin-bottom: 20px;
+                padding: 22px 20px 20px;
                 flex-direction: column;
                 align-items: flex-start;
                 justify-content: center;
+                gap: 14px;
+            }
+
+            .campaign-banner-content::before {
+                margin-bottom: 6px;
+                font-size: 12px;
+                letter-spacing: 0.3em;
+            }
+
+            .campaign-banner-kicker {
+                margin-bottom: 4px;
+                font-size: 8px;
             }
 
             .campaign-banner h1 {
-                font-size: 39px;
+                margin-bottom: 5px;
+                font-size: 31px;
             }
 
             .campaign-banner p {
+                line-height: 1.4;
                 font-size: 12px;
             }
 
             .campaign-banner-action {
                 width: 100%;
+                min-height: 40px;
+                padding: 10px 16px;
+                font-size: 10px;
             }
         }
     </style>
@@ -2497,7 +2514,7 @@
             let corAtual = 'Todas';
             let termoPesquisa = '';
             let statusFiltro = 'todos';
-            let filtroDestaque = false;
+            let filtroBanner = false;
             let produtosFiltradosGlobais = [];
 
             window.estadoVariantes = {};
@@ -3023,7 +3040,7 @@
             }
 
             function filtrarStatus(status) {
-                filtroDestaque = false;
+                filtroBanner = false;
                 statusFiltro = status;
                 document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
                 document.getElementById(`status-${status}`).classList.add('active');
@@ -3039,7 +3056,7 @@
                     document.getElementById('status-liquidacao').classList.remove('active');
                 }
 
-                filtroDestaque = true;
+                filtroBanner = true;
                 statusFiltro = 'todos';
                 categoriaAtual = 'Todos';
                 tamanhoAtual = 'Todos';
@@ -3104,13 +3121,13 @@
                         (statusFiltro === 'novidades' && (p.novidade === true || String(p.novidade).toLowerCase() === 'true' || p.Novidade === true || String(p.Novidade).toLowerCase() === 'true')); const matchesPesquisa = p.nome.toLowerCase().includes(termoPesquisa.toLowerCase()) ||
                             p.variantes.some(v => v.tamanho.toLowerCase().includes(termoPesquisa.toLowerCase()) || v.cor.toLowerCase().includes(termoPesquisa.toLowerCase()));
 
-                    const matchesDestaque = !filtroDestaque ||
-                        p.destaque === true ||
-                        String(p.destaque).toLowerCase() === 'true' ||
-                        p.Destaque === true ||
-                        String(p.Destaque).toLowerCase() === 'true';
+                    const matchesBanner = !filtroBanner ||
+                        p.banner === true ||
+                        String(p.banner).toLowerCase() === 'true' ||
+                        p.Banner === true ||
+                        String(p.Banner).toLowerCase() === 'true';
 
-                    return matchesCategoria && matchesTamanho && matchesCor && matchesPesquisa && matchesStatus && matchesDestaque;
+                    return matchesCategoria && matchesTamanho && matchesCor && matchesPesquisa && matchesStatus && matchesBanner;
                 });
                 // 🟢 Ordenação inteligente: Novidades por maior ID; nas demais abas, Destaque sempre no topo
                 produtosFiltradosGlobais.sort((a, b) => {
