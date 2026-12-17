@@ -1,18 +1,25 @@
 [
     {
-        "id": "510",
-        "nome": "Vestido longo",
-        "por": "229,90",
+        "id": "511",
+        "nome": "Calça pantalona",
+        "por": "199,90",
         "novidade": false,
-        "destaque": false,
+        "destaque": true,
         "vendido": false,
-        "ultimaPeca": true,
+        "ultimaPeca": false,
         "variantes": [
             {
-                "codigoBling": "465968",
-                "cor": "Verde",
-                "tamanho": "M",
-                "imagem": "fotos/vestido_202.jpg",
+                "codigoBling": "464442",
+                "cor": "Vermelho",
+                "tamanho": "G1",
+                "imagem": "fotos/calca_24.jpg",
+                "vendido": false
+            },
+            {
+                "codigoBling": "464443",
+                "cor": "Vermelho",
+                "tamanho": "G2",
+                "imagem": "fotos/calca_24.jpg",
                 "vendido": false
             }
         ]
