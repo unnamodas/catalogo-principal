@@ -2606,7 +2606,14 @@
                             ...produto,
                             id: normalizarIdProduto(produto.id || produto.idDoc)
                         }))
-                        .filter(produto => produto.id !== '');
+                        .filter(produto => {
+                            if (produto.id === '') return false;
+                            if (!Array.isArray(produto.variantes) || produto.variantes.length === 0) {
+                                console.warn(`⚠️ Produto ignorado por estar sem variantes no Firebase: ID ${produto.id}`);
+                                return false;
+                            }
+                            return true;
+                        });
                     window.produtos = Array.from(new Map(
                         produtosNormalizados.map(produto => [produto.id, produto])
                     ).values());
