@@ -2316,6 +2316,34 @@
             const normalizarIdProduto = id => String(id ?? '').trim();
             const idsBannerSet = new Set(idsBannerSelecionados.map(normalizarIdProduto));
             let modoLiquidacao = false;
+            const CACHE_CATALOGO_TEMPO = 30 * 60 * 1000; // 30 minutos
+            const CACHE_PRODUTOS_KEY = 'unna_catalogo_produtos_v1';
+            const CACHE_LIQUIDACAO_KEY = 'unna_catalogo_liquidacao_v1';
+            let produtosLiquidacao = [];
+            let liquidacaoCarregada = false;
+            let carregandoLiquidacao = false;
+
+            function lerCacheCatalogo(chave) {
+                try {
+                    const registro = JSON.parse(localStorage.getItem(chave) || 'null');
+                    if (!registro || !Array.isArray(registro.dados)) return null;
+                    if (Date.now() - registro.salvoEm > CACHE_CATALOGO_TEMPO) return null;
+                    return registro.dados;
+                } catch (erro) {
+                    console.warn('Não foi possível ler o cache local do catálogo:', erro);
+                    return null;
+                }
+            }
+
+            function salvarCacheCatalogo(chave, dados) {
+                try {
+                    localStorage.setItem(chave, JSON.stringify({ salvoEm: Date.now(), dados }));
+                } catch (erro) {
+                    // Se o navegador estiver sem espaço, o catálogo continua funcionando sem cache.
+                    console.warn('Não foi possível salvar o cache local do catálogo:', erro);
+                }
+            }
+
             // 🟢 FUNÇÃO PARA PEDIR SENHA ANTES DA LIQUIDAÇÃO
             function verificarSenhaLiquidacao() {
                 const senhaSecreta = "dev"; // 🟢 Mude a senha aqui (entre as aspas)
@@ -2329,7 +2357,8 @@
                 }
             }
 
-            function abrirLiquidacao() {
+            async function abrirLiquidacao() {
+                if (carregandoLiquidacao) return;
                 modoLiquidacao = true;
 
                 // 1. Atualiza os botões do topo
@@ -2344,8 +2373,39 @@
                 // 3. Limpa o catálogo normal e avisa quantos produtos tem na promo
                 const grid = document.getElementById('product-grid');
                 grid.innerHTML = '';
-                document.getElementById('results-counter').innerHTML = `<span style="color: #d93025; font-weight: 700;">💥 MEGA LIQUIDAÇÃO:</span> ${produtosLiquidacao.length} peças imperdíveis!`;
                 document.getElementById('scroll-status').style.display = 'none';
+
+                if (!liquidacaoCarregada) {
+                    carregandoLiquidacao = true;
+                    document.getElementById('results-counter').innerHTML = '<span style="color: #d93025; font-weight: 700;">Carregando ofertas...</span>';
+
+                    try {
+                        const cacheLiquidacao = lerCacheCatalogo(CACHE_LIQUIDACAO_KEY);
+                        if (cacheLiquidacao) {
+                            produtosLiquidacao = cacheLiquidacao;
+                        } else {
+                            const queryLiqSnapshot = await getDocs(collection(window.db, "produtosLiquidacao"));
+                            produtosLiquidacao = [];
+                            queryLiqSnapshot.forEach((doc) => {
+                                produtosLiquidacao.push({ idDoc: doc.id, ...doc.data() });
+                            });
+                            salvarCacheCatalogo(CACHE_LIQUIDACAO_KEY, produtosLiquidacao);
+                        }
+                        liquidacaoCarregada = true;
+                    } catch (erro) {
+                        console.error("Erro ao carregar liquidação do Firebase: ", erro);
+                        document.getElementById('results-counter').textContent = 'Não foi possível carregar as ofertas.';
+                        modoLiquidacao = false;
+                        return;
+                    } finally {
+                        carregandoLiquidacao = false;
+                    }
+                }
+
+                // A cliente pode ter clicado em Principal enquanto a consulta aguardava.
+                if (!modoLiquidacao) return;
+
+                document.getElementById('results-counter').innerHTML = `<span style="color: #d93025; font-weight: 700;">💥 MEGA LIQUIDAÇÃO:</span> ${produtosLiquidacao.length} peças imperdíveis!`;
 
                 // 4. Monta os cards exclusivos da liquidação com o botão em vermelho
                 produtosLiquidacao.forEach(p => {
@@ -2591,21 +2651,28 @@
             }
 
             window.addEventListener('DOMContentLoaded', async () => {
-                // 1. Busca os produtos normais direto do Firebase
+                // 1. Usa o cache local dos produtos normais; consulta o Firebase apenas quando necessário.
                 try {
-                    const querySnapshot = await getDocs(collection(window.db, "produtos"));
-                    window.produtosFirebase = [];
-                    querySnapshot.forEach((doc) => {
-                        window.produtosFirebase.push({ idDoc: doc.id, ...doc.data() });
-                    });
+                    let produtosNormalizados = lerCacheCatalogo(CACHE_PRODUTOS_KEY);
 
-                    // Normaliza o ID: alguns documentos usam o campo id e outros usam o ID do documento.
-                    // Depois remove duplicidades antes de montar a grade.
-                    const produtosNormalizados = window.produtosFirebase
-                        .map(produto => ({
+                    if (!produtosNormalizados) {
+                        const querySnapshot = await getDocs(collection(window.db, "produtos"));
+                        window.produtosFirebase = [];
+                        querySnapshot.forEach((doc) => {
+                            window.produtosFirebase.push({ idDoc: doc.id, ...doc.data() });
+                        });
+
+                        // Normaliza o ID: alguns documentos usam o campo id e outros usam o ID do documento.
+                        produtosNormalizados = window.produtosFirebase.map(produto => ({
                             ...produto,
                             id: normalizarIdProduto(produto.id || produto.idDoc)
-                        }))
+                        }));
+
+                        salvarCacheCatalogo(CACHE_PRODUTOS_KEY, produtosNormalizados);
+                    }
+
+                    // Remove registros inválidos e duplicados antes de montar a grade.
+                    produtosNormalizados = produtosNormalizados
                         .filter(produto => {
                             if (produto.id === '') return false;
                             if (!Array.isArray(produto.variantes) || produto.variantes.length === 0) {
@@ -2617,22 +2684,16 @@
                     window.produtos = Array.from(new Map(
                         produtosNormalizados.map(produto => [produto.id, produto])
                     ).values());
+                    window.produtosFirebase = window.produtos;
                 } catch (e) {
                     console.error("Erro ao carregar produtos do Firebase: ", e);
+                    window.produtos = [];
                 }
 
-                // 2. Busca os produtos da liquidação direto do Firebase
-                try {
-                    const queryLiqSnapshot = await getDocs(collection(window.db, "produtosLiquidacao"));
-                    window.produtosLiqFirebase = [];
-                    queryLiqSnapshot.forEach((doc) => {
-                        window.produtosLiqFirebase.push({ idDoc: doc.id, ...doc.data() });
-                    });
-
-                    window.produtosLiquidacao = window.produtosLiqFirebase;
-                } catch (e) {
-                    console.error("Erro ao carregar liquidação do Firebase: ", e);
-                }
+                // 2. A coleção produtosLiquidacao é carregada somente ao clicar em Promo.
+                // Isso evita leituras para todas as visitantes que não abrem a liquidação.
+                produtosLiquidacao = [];
+                liquidacaoCarregada = false;
 
                 // 3. Processa as variantes e monta o catálogo normalmente igual antes
                 // 3. Processa as variantes e monta o catálogo normalmente igual antes
