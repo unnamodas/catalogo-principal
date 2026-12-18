@@ -2691,43 +2691,61 @@
             function obterCategoriasUnicas() {
                 const listasCategorias = ['Todos'];
                 produtos.forEach(p => {
-                    let cat = p.nome.split(' ')[0].trim();
-                    cat = cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
-
-                    // --- 1. REGRA ABSOLUTA DO CONJUNTO ---
-                    if (p.nome.toLowerCase().includes('conjunto') || p.nome.toLowerCase().includes('trijunto')) {
-                        cat = 'Conjuntos';
-                    } else {
-                        // --- 2. OUTRAS REGRAS E PLURAIS ---
-                        if (cat === 'Short' || cat === 'Shorts' || cat === 'Bermuda' || cat === 'Short saia') {
-                            cat = 'Shorts/Bermudas';
-                        }
-                        // Adicionando Body e Blazer junto com Camisa, Kimono, Colete e Regata para virarem Blusas
-                        else if (cat === 'Camisa' || cat === 'Kimono' || cat === 'Colete' || cat === 'Regata' || cat === 'Blusa' || cat === 'Body' || cat === 'Blazer' || cat === 'Colete') {
-                            cat = 'Blusas';
-                        }
-                        else if (cat === 'Vestido' || cat === 'Chemise') {
-                            cat = 'Vestidos';
-                        }
-                        else if (cat === 'Calça') {
-                            cat = 'Calças';
-                        }
-                        else if (cat === 'Saia') {
-                            cat = 'Saias';
-                        }
-                        else if (cat === 'Macacão' || cat === 'Macaquinho' || cat === 'Macaquinhos') {
-                            cat = 'Macacões';
-                        }
-                        else if (cat === 'Trijunto') {
-                            cat = 'Trijuntos';
-                        }
-                    }
+                    const cat = obterCategoriaProduto(p);
 
                     if (!listasCategorias.includes(cat) && cat.length > 0 && cat !== 'Jardineira' && cat !== 'Jardineiras') {
                         listasCategorias.push(cat);
                     }
                 });
                 return listasCategorias;
+            }
+
+            function normalizarTextoFiltro(valor) {
+                return String(valor ?? '')
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase()
+                    .trim();
+            }
+
+            function obterCategoriaProduto(produto) {
+                const nome = normalizarTextoFiltro(produto.nome);
+                const primeiraPalavra = nome.split(/\s+/)[0];
+
+                if (nome.includes('conjunto') || nome.includes('trijunto')) return 'Conjuntos';
+                if (['short', 'shorts', 'bermuda'].includes(primeiraPalavra)) return 'Shorts/Bermudas';
+                if (['camisa', 'kimono', 'colete', 'regata', 'blusa', 'body', 'blazer'].includes(primeiraPalavra)) return 'Blusas';
+                if (['vestido', 'chemise'].includes(primeiraPalavra)) return 'Vestidos';
+                if (primeiraPalavra === 'calca') return 'Calças';
+                if (primeiraPalavra === 'saia') return 'Saias';
+                if (['macacao', 'macaquinho', 'macaquinhos'].includes(primeiraPalavra)) return 'Macacões';
+                if (primeiraPalavra === 'trijunto') return 'Trijuntos';
+
+                const original = String(produto.nome ?? '').split(/\s+/)[0].trim();
+                return original ? original.charAt(0).toUpperCase() + original.slice(1).toLowerCase() : '';
+            }
+
+            function produtoTemCor(produto, corFiltro) {
+                if (corFiltro === 'Todas') return true;
+
+                const cor = normalizarTextoFiltro(corFiltro);
+                const aliases = {
+                    'amarelo': ['amarelo', 'mostarda', 'ocre', 'dourado', 'ouro'],
+                    'azul marinho': ['azul marinho', 'azul-marinho', 'marinho'],
+                    'azul petroleo': ['azul petroleo', 'azul petróleo'],
+                    'branco': ['branco', 'off white', 'offwhite'],
+                    'bordo': ['bordo', 'bordô'],
+                    'fucsia': ['fucsia', 'fúcsia'],
+                    'rosa': ['rosa', 'rose', 'rosé'],
+                    'verde': ['verde'],
+                    'vermelho': ['vermelho']
+                };
+                const termos = aliases[cor] || [cor];
+
+                return (produto.variantes || []).some(v => {
+                    const nomeCor = normalizarTextoFiltro(v.cor);
+                    return termos.some(termo => nomeCor.includes(normalizarTextoFiltro(termo)));
+                });
             }
 
             function gerarAbasCategorias() {
@@ -2840,9 +2858,7 @@
 
                 // 🟢 Pega SOMENTE as cores da lista acima que tenham pelo menos 1 peça no catálogo
                 let coresData = Object.keys(mapaCoresHex).filter(nomeCor =>
-                    produtos.some(p =>
-                        p.variantes.some(v => v.cor.toLowerCase().includes(nomeCor.toLowerCase()))
-                    )
+                    produtos.some(p => produtoTemCor(p, nomeCor))
                 );
 
                 // 🟢 Define a ordem de destaque no início da fila (Natal/Festas)
@@ -3064,37 +3080,11 @@
                         return idsBannerSet.has(normalizarIdProduto(p.id || p.idDoc));
                     }
 
-                    let catItem = p.nome.split(' ')[0].charAt(0).toUpperCase() + p.nome.split(' ')[0].slice(1).toLowerCase();
-
-                    // --- 1. REGRA ABSOLUTA DO CONJUNTO ---
-                    if (p.nome.toLowerCase().includes('conjunto') || p.nome.toLowerCase().includes('trijunto')) {
-                        catItem = 'Conjuntos';
-                    } else {
-                        // --- 2. OUTRAS REGRAS E PLURAIS ---
-                        if (catItem === 'Short' || catItem === 'Shorts' || catItem === 'Bermuda') {
-                            catItem = 'Shorts/Bermudas';
-                        }
-                        // Adicionando Body e Blazer junto com Camisa, Kimono, Colete e Regata para virarem Blusas
-                        else if (catItem === 'Camisa' || catItem === 'Kimono' || catItem === 'Colete' || catItem === 'Regata' || catItem === 'Blusa' || catItem === 'Body' || catItem === 'Blazer') {
-                            catItem = 'Blusas';
-                        }
-                        else if (catItem === 'Vestido' || catItem === 'Chemise') {
-                            catItem = 'Vestidos';
-                        }
-                        else if (catItem === 'Calça') {
-                            catItem = 'Calças';
-                        }
-                        else if (catItem === 'Saia') {
-                            catItem = 'Saias';
-                        }
-                        else if (catItem === 'Macacão' || catItem === 'Macaquinho' || catItem === 'Macaquinhos') {
-                            catItem = 'Macacões';
-                        }
-                    }
+                    const catItem = obterCategoriaProduto(p);
 
                     const matchesCategoria = (categoriaAtual === 'Todos' || catItem === categoriaAtual);
                     const matchesTamanho = verificaTamanhoCompativel(p, tamanhoAtual);
-                    const matchesCor = (corAtual === 'Todas') || p.variantes.some(v => v.cor.toLowerCase().includes(corAtual.toLowerCase()));
+                    const matchesCor = produtoTemCor(p, corAtual);
                     const matchesStatus = (statusFiltro === 'todos') ||
                         (statusFiltro === 'disponiveis' && !p.vendido) ||
                         (statusFiltro === 'vendidos' && p.vendido) ||
