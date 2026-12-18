@@ -3001,6 +3001,23 @@
             function filtrarStatus(status) {
                 filtroBanner = false;
                 statusFiltro = status;
+
+                // Ao voltar para Principal, abandona o modo banner e limpa todos os filtros.
+                if (status === 'todos') {
+                    categoriaAtual = 'Todos';
+                    tamanhoAtual = 'Todos';
+                    subTamanhoAtual = 'Todos';
+                    corAtual = 'Todas';
+                    termoPesquisa = '';
+
+                    document.querySelectorAll('#categories-tabs button, #colors-tabs button, #sizes-tabs button, #sub-sizes-tabs button')
+                        .forEach(btn => btn.classList.remove('active'));
+                    document.querySelector('#sizes-tabs button[data-size="Todos"]')?.classList.add('active');
+                    document.querySelector('#colors-tabs button[data-color="Todas"]')?.classList.add('active');
+                    document.querySelector('#sub-sizes-tabs button[data-sub-size="Todos"]')?.classList.add('active');
+                    document.getElementById('sub-sizes-container')?.classList.remove('show');
+                }
+
                 document.querySelectorAll('.status-btn').forEach(btn => btn.classList.remove('active'));
                 document.getElementById(`status-${status}`).classList.add('active');
                 atualizarFiltrosERenderizar();
