@@ -2312,7 +2312,7 @@
             // 🟢 COLOQUE AQUI OS IDs DAS PEÇAS JEANS ENTRE ASPAS SIMPLES E SEPARADOS POR VÍRGULA
             const idsJeans = ['332', '333', '334', '335', '336', '404', '406', '409']; // <-- Substitua estes números fictícios pelos IDs reais do seu Firebase
             // 🟢 PRODUTOS EXIBIDOS PELO BOTÃO DO BANNER DE FESTAS DE FIM DE ANO
-            const idsBannerSelecionados = ['426', '416', '511', '386', '340', '462', '459', '504', '510', '420', '458', '455', '481', '479', '493', '470', '486', '441', '469', '421', '464', '491', '436', '468', '473', '428', '415', '480', '457', '489', '498', '430', '507', '444', '477', '412', '460', '440', '429', '471', '433', '500', '466', '461', '437', '380', '395', '46', '359', '36', '31', '353', '248', '389', '164', '294', '392', '296', '2', '431', '370', '180', '423', '72', '394', '401', '183', '388', '405', '286', '402', '154', '321', '26', '502', '217', '424', '303', '91', '314', '497', '150', '360', '132', '443', '399', '196', '339', '236', '509', '186', '377', '385', '355', '77', '49', '478', '449', '51', '71', '85', '393', '450', '289', '274', '358', '398', '213', '365', '43', '378', '270', '366', '78', '396', '391', '22', '367', '204', '197', '501', '45', '98', '185'];
+            const idsBannerSelecionados = ['426', '416', '511', '386', '340', '459', '504', '510', '420', '458', '455', '481', '479', '493', '470', '486', '441', '469', '421', '464', '491', '436', '468', '473', '428', '415', '480', '457', '489', '498', '430', '507', '444', '477', '412', '460', '440', '429', '471', '433', '500', '466', '461', '437', '380', '395', '46', '359', '36', '31', '353', '248', '389', '164', '294', '392', '296', '2', '431', '370', '180', '423', '72', '394', '401', '183', '388', '405', '286', '402', '154', '321', '26', '502', '217', '424', '303', '91', '314', '497', '150', '360', '132', '443', '399', '196', '339', '236', '509', '186', '377', '385', '355', '77', '49', '478', '449', '51', '71', '85', '393', '450', '289', '274', '358', '398', '213', '365', '43', '378', '270', '366', '78', '396', '391', '22', '367', '204', '197', '501', '45', '98', '185'];
             const normalizarIdProduto = id => String(id ?? '').trim();
             const idsBannerSet = new Set(idsBannerSelecionados.map(normalizarIdProduto));
             let modoLiquidacao = false;
@@ -3255,127 +3255,127 @@
                 const grid = document.getElementById('product-grid');
 
                 try {
-                const proximoLote = produtosFiltradosGlobais.slice(indiceExibicaoAtual, indiceExibicaoAtual + ITENS_POR_CARREGAMENTO);
-                indiceExibicaoAtual += proximoLote.length;
+                    const proximoLote = produtosFiltradosGlobais.slice(indiceExibicaoAtual, indiceExibicaoAtual + ITENS_POR_CARREGAMENTO);
+                    indiceExibicaoAtual += proximoLote.length;
 
-                proximoLote.forEach(p => {
-                    const idProduto = normalizarIdProduto(p.id || p.idDoc);
-                    if (idsRenderizadosNaGrade.has(idProduto)) return;
-                    idsRenderizadosNaGrade.add(idProduto);
+                    proximoLote.forEach(p => {
+                        const idProduto = normalizarIdProduto(p.id || p.idDoc);
+                        if (idsRenderizadosNaGrade.has(idProduto)) return;
+                        idsRenderizadosNaGrade.add(idProduto);
 
-                    if (window.estadoVariantes[p.id] === undefined) {
-                        if (corAtual !== 'Todas') {
-                            let filterIdx = p.coresAgrupadas.findIndex(c => c.corOriginal.toLowerCase().includes(corAtual.toLowerCase()));
-                            window.estadoVariantes[p.id] = filterIdx !== -1 ? filterIdx : 0;
-                            window.modoCorUnica[p.id] = true;
+                        if (window.estadoVariantes[p.id] === undefined) {
+                            if (corAtual !== 'Todas') {
+                                let filterIdx = p.coresAgrupadas.findIndex(c => c.corOriginal.toLowerCase().includes(corAtual.toLowerCase()));
+                                window.estadoVariantes[p.id] = filterIdx !== -1 ? filterIdx : 0;
+                                window.modoCorUnica[p.id] = true;
+                            } else {
+                                // 🟢 NOVA REGRA: Pega a primeira cor DISPONÍVEL, e não apenas a primeira cor da lista
+                                let primeiraCorDisponivel = p.coresAgrupadas.findIndex(c => !c.esgotada);
+                                window.estadoVariantes[p.id] = primeiraCorDisponivel !== -1 ? primeiraCorDisponivel : 0;
+                                window.modoCorUnica[p.id] = false;
+                            }
+                        }
+                        if (window.estadoFotosCard[p.id] === undefined) window.estadoFotosCard[p.id] = 0;
+
+                        let corIndex = window.estadoVariantes[p.id];
+                        let corObj = p.coresAgrupadas[corIndex];
+
+                        // 🟢 MÁGICA AQUI: Pede para avaliar TODOS os tamanhos da peça (passando null como cor)
+                        const htmlTamanhosCard = gerarHtmlTamanhosCor(p, null);
+
+                        let carrosselCoresHtml = '';
+                        if (p.coresAgrupadas.length > 1) {
+                            carrosselCoresHtml = '<div class="cores-container">';
+                            p.coresAgrupadas.forEach((c, index) => {
+                                let classeAtiva = (index === corIndex && window.modoCorUnica[p.id]) ? 'active' : '';
+                                carrosselCoresHtml += `<div class="cor-dot ${classeAtiva}" style="background-image: url('${c.fotos[0]}')" onclick="trocarCor(event, '${p.id}', ${index}, this)" title="Cor: ${c.corOriginal}"></div>`;
+                            });
+                            carrosselCoresHtml += '</div>';
+                        }
+
+                        // 🟢 Coloca as fotos da cor selecionada/filtrada na frente e mantém todas as outras cores no carrossel
+                        let fotosParaCarrossel = [];
+                        let isFiltroCorAtivo = (corAtual !== 'Todas');
+
+                        if (isFiltroCorAtivo) {
+                            let corFiltradaObj = p.coresAgrupadas.find(c => c.corOriginal.toLowerCase().includes(corAtual.toLowerCase()));
+                            if (corFiltradaObj) {
+                                fotosParaCarrossel = [...new Set(corFiltradaObj.fotos)];
+                            }
                         } else {
-                            // 🟢 NOVA REGRA: Pega a primeira cor DISPONÍVEL, e não apenas a primeira cor da lista
-                            let primeiraCorDisponivel = p.coresAgrupadas.findIndex(c => !c.esgotada);
-                            window.estadoVariantes[p.id] = primeiraCorDisponivel !== -1 ? primeiraCorDisponivel : 0;
-                            window.modoCorUnica[p.id] = false;
+                            fotosParaCarrossel = [...new Set(corObj.fotos)];
                         }
-                    }
-                    if (window.estadoFotosCard[p.id] === undefined) window.estadoFotosCard[p.id] = 0;
 
-                    let corIndex = window.estadoVariantes[p.id];
-                    let corObj = p.coresAgrupadas[corIndex];
-
-                    // 🟢 MÁGICA AQUI: Pede para avaliar TODOS os tamanhos da peça (passando null como cor)
-                    const htmlTamanhosCard = gerarHtmlTamanhosCor(p, null);
-
-                    let carrosselCoresHtml = '';
-                    if (p.coresAgrupadas.length > 1) {
-                        carrosselCoresHtml = '<div class="cores-container">';
-                        p.coresAgrupadas.forEach((c, index) => {
-                            let classeAtiva = (index === corIndex && window.modoCorUnica[p.id]) ? 'active' : '';
-                            carrosselCoresHtml += `<div class="cor-dot ${classeAtiva}" style="background-image: url('${c.fotos[0]}')" onclick="trocarCor(event, '${p.id}', ${index}, this)" title="Cor: ${c.corOriginal}"></div>`;
+                        // 🟢 Adiciona as fotos das demais cores para que as setas sempre permitam ver todas as variações
+                        p.variantes.forEach(v => {
+                            if (v.imagem && !fotosParaCarrossel.includes(v.imagem)) {
+                                fotosParaCarrossel.push(v.imagem);
+                            }
                         });
-                        carrosselCoresHtml += '</div>';
-                    }
 
-                    // 🟢 Coloca as fotos da cor selecionada/filtrada na frente e mantém todas as outras cores no carrossel
-                    let fotosParaCarrossel = [];
-                    let isFiltroCorAtivo = (corAtual !== 'Todas');
+                        // Limpa URLs inválidas
+                        fotosParaCarrossel = fotosParaCarrossel.filter(foto => foto && typeof foto === 'string' && foto.trim() !== "" && !foto.includes("undefined"));
 
-                    if (isFiltroCorAtivo) {
-                        let corFiltradaObj = p.coresAgrupadas.find(c => c.corOriginal.toLowerCase().includes(corAtual.toLowerCase()));
-                        if (corFiltradaObj) {
-                            fotosParaCarrossel = [...new Set(corFiltradaObj.fotos)];
-                        }
-                    } else {
-                        fotosParaCarrossel = [...new Set(corObj.fotos)];
-                    }
+                        // 🟢 1. Descobre se a foto pertence a uma cor esgotada e salva essa info na própria imagem
+                        let trackImagensHtml = '';
+                        fotosParaCarrossel.forEach((foto, i) => {
+                            let classeVisivel = (i === 0 || i === window.estadoFotosCard[p.id]) ? 'active-img' : '';
 
-                    // 🟢 Adiciona as fotos das demais cores para que as setas sempre permitam ver todas as variações
-                    p.variantes.forEach(v => {
-                        if (v.imagem && !fotosParaCarrossel.includes(v.imagem)) {
-                            fotosParaCarrossel.push(v.imagem);
-                        }
-                    });
+                            let corDestaFoto = p.coresAgrupadas.find(c => c.fotos.includes(foto));
+                            let fotoEsgotada = corDestaFoto ? corDestaFoto.esgotada : false;
 
-                    // Limpa URLs inválidas
-                    fotosParaCarrossel = fotosParaCarrossel.filter(foto => foto && typeof foto === 'string' && foto.trim() !== "" && !foto.includes("undefined"));
-
-                    // 🟢 1. Descobre se a foto pertence a uma cor esgotada e salva essa info na própria imagem
-                    let trackImagensHtml = '';
-                    fotosParaCarrossel.forEach((foto, i) => {
-                        let classeVisivel = (i === 0 || i === window.estadoFotosCard[p.id]) ? 'active-img' : '';
-
-                        let corDestaFoto = p.coresAgrupadas.find(c => c.fotos.includes(foto));
-                        let fotoEsgotada = corDestaFoto ? corDestaFoto.esgotada : false;
-
-                        trackImagensHtml += `<img src="${foto}" loading="lazy" class="${classeVisivel}" alt="${p.nome}" data-esgotada="${fotoEsgotada}" onerror="substituirPorPlaceholder(this)">`;
-                    });
-
-                    let indicadoresHtml = '';
-                    let botoesNavegacaoHtml = ''; // 🟢 Criamos a variável dos botões
-
-                    // Mostra os tracinhos se houver mais de uma foto para essa cor selecionada
-                    if (fotosParaCarrossel.length > 1) {
-                        indicadoresHtml = `<div class="carousel-indicators" id="indicators-${p.id}">`;
-                        fotosParaCarrossel.forEach((_, i) => {
-                            indicadoresHtml += `<div class="indicator-bar ${i === window.estadoFotosCard[p.id] ? 'active' : ''}"></div>`;
+                            trackImagensHtml += `<img src="${foto}" loading="lazy" class="${classeVisivel}" alt="${p.nome}" data-esgotada="${fotoEsgotada}" onerror="substituirPorPlaceholder(this)">`;
                         });
-                        indicadoresHtml += `</div>`;
 
-                        // 🟢 Geramos as setinhas esquerda e direita
-                        botoesNavegacaoHtml = `
+                        let indicadoresHtml = '';
+                        let botoesNavegacaoHtml = ''; // 🟢 Criamos a variável dos botões
+
+                        // Mostra os tracinhos se houver mais de uma foto para essa cor selecionada
+                        if (fotosParaCarrossel.length > 1) {
+                            indicadoresHtml = `<div class="carousel-indicators" id="indicators-${p.id}">`;
+                            fotosParaCarrossel.forEach((_, i) => {
+                                indicadoresHtml += `<div class="indicator-bar ${i === window.estadoFotosCard[p.id] ? 'active' : ''}"></div>`;
+                            });
+                            indicadoresHtml += `</div>`;
+
+                            // 🟢 Geramos as setinhas esquerda e direita
+                            botoesNavegacaoHtml = `
                             <button class="nav-btn prev-btn" onclick="mudarFoto(event, '${p.id}', -1)">&#10094;</button>
                             <button class="nav-btn next-btn" onclick="mudarFoto(event, '${p.id}', 1)">&#10095;</button>
                         `;
-                    }
+                        }
 
 
-                    // 🟢 GERA OS TAMANHOS EM TEXTO LIMPO PARA O WHATSAPP NÃO QUEBRAR
-                    const stringTamanhosDaCor = formatarTamanhosOrdenados(corObj.tamanhos);
+                        // 🟢 GERA OS TAMANHOS EM TEXTO LIMPO PARA O WHATSAPP NÃO QUEBRAR
+                        const stringTamanhosDaCor = formatarTamanhosOrdenados(corObj.tamanhos);
 
-                    // 🟢 MENSAGEM DO WHATSAPP CORRIGIDA COM A VARIÁVEL CERTA
-                    const mensagemWhats = encodeURIComponent(`Olá, UNNA! Amei o "${p.nome}" na cor ${corObj.corOriginal} (Tamanhos: ${stringTamanhosDaCor}) do catálogo. Gostaria de verificar a disponibilidade para compra!`);
-                    const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${mensagemWhats}`;
+                        // 🟢 MENSAGEM DO WHATSAPP CORRIGIDA COM A VARIÁVEL CERTA
+                        const mensagemWhats = encodeURIComponent(`Olá, UNNA! Amei o "${p.nome}" na cor ${corObj.corOriginal} (Tamanhos: ${stringTamanhosDaCor}) do catálogo. Gostaria de verificar a disponibilidade para compra!`);
+                        const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${mensagemWhats}`;
 
-                    const card = document.createElement('div');
-                    card.className = `product-card ${p.vendido ? 'sold-item' : ''}`;
+                        const card = document.createElement('div');
+                        card.className = `product-card ${p.vendido ? 'sold-item' : ''}`;
 
-                    let listaCoresTamanhosHtml = p.coresAgrupadas.map(c => {
-                        let tamanhosCor = gerarHtmlTamanhosCor(p, c);
-                        let esgotadaStatus = c.esgotada ? ' <span style="color: #d93025; font-size: 9px; font-weight: 700;">(ESGOTADA)</span>' : '';
+                        let listaCoresTamanhosHtml = p.coresAgrupadas.map(c => {
+                            let tamanhosCor = gerarHtmlTamanhosCor(p, c);
+                            let esgotadaStatus = c.esgotada ? ' <span style="color: #d93025; font-size: 9px; font-weight: 700;">(ESGOTADA)</span>' : '';
 
-                        return `<div style="margin-bottom: 4px; font-size: 11px; font-weight: 400; color: var(--text-muted); letter-spacing: 0.03em;">
+                            return `<div style="margin-bottom: 4px; font-size: 11px; font-weight: 400; color: var(--text-muted); letter-spacing: 0.03em;">
                             <span style="font-weight: 600; color: var(--text-main); text-transform: uppercase;">${c.corOriginal}</span>: <span class="destaque-tamanho" style="font-weight: 400; color: var(--text-muted);">${tamanhosCor}</span>${esgotadaStatus}
                         </div>`;
-                    }).join('');
+                        }).join('');
 
-                    // 🟢 MUDANÇA AQUI: Variáveis para ler do Firebase
-                    let isDestaque = (p.destaque === true || String(p.destaque).toLowerCase() === "true" || p.Destaque === true || String(p.Destaque).toLowerCase() === "true");
-                    let isVendido = (p.vendido === true || String(p.vendido).toLowerCase() === "true");
-                    let isNovidade = (p.novidade === true || String(p.novidade).toLowerCase() === "true" || p.Novidade === true || String(p.Novidade).toLowerCase() === "true");
-                    let isUltimaPeca = (p.ultimaPeca === true || String(p.ultimaPeca).toLowerCase() === "true" || p.UltimaPeca === true || String(p.UltimaPeca).toLowerCase() === "true");
-                    // 🟢 CORREÇÃO: Verifica dinamicamente se a PRIMEIRA foto que aparece pertence a uma cor esgotada
-                    let fotoInicialUrl = fotosParaCarrossel[window.estadoFotosCard[p.id] || 0];
-                    let corFotoInicial = p.coresAgrupadas.find(c => c.fotos.includes(fotoInicialUrl));
-                    let isCorAtualEsgotada = corFotoInicial ? corFotoInicial.esgotada : false;
+                        // 🟢 MUDANÇA AQUI: Variáveis para ler do Firebase
+                        let isDestaque = (p.destaque === true || String(p.destaque).toLowerCase() === "true" || p.Destaque === true || String(p.Destaque).toLowerCase() === "true");
+                        let isVendido = (p.vendido === true || String(p.vendido).toLowerCase() === "true");
+                        let isNovidade = (p.novidade === true || String(p.novidade).toLowerCase() === "true" || p.Novidade === true || String(p.Novidade).toLowerCase() === "true");
+                        let isUltimaPeca = (p.ultimaPeca === true || String(p.ultimaPeca).toLowerCase() === "true" || p.UltimaPeca === true || String(p.UltimaPeca).toLowerCase() === "true");
+                        // 🟢 CORREÇÃO: Verifica dinamicamente se a PRIMEIRA foto que aparece pertence a uma cor esgotada
+                        let fotoInicialUrl = fotosParaCarrossel[window.estadoFotosCard[p.id] || 0];
+                        let corFotoInicial = p.coresAgrupadas.find(c => c.fotos.includes(fotoInicialUrl));
+                        let isCorAtualEsgotada = corFotoInicial ? corFotoInicial.esgotada : false;
 
-                    card.innerHTML = `
+                        card.innerHTML = `
           <!-- 🟢 Colocamos o onclick na CAIXA INTEIRA, garantindo que qualquer toque funcione! -->
            <div class="product-image-container" onclick="abrirModal('${p.id}')" style="cursor: zoom-in;">
                 ${isDestaque ? '<span class="badge badge-destaque">⭐ DESTAQUE</span>' : ''}
@@ -3420,24 +3420,24 @@
                         
                         <div id="btn-container-${p.id}">
                             ${isVendido ?
-                            '<button class="btn-whatsapp btn-sold" disabled>Indisponível</button>' :
-                            `<a id="btn-compra-${p.id}" href="${linkWhats}" target="_blank" class="btn-whatsapp">Quero esse look</a>`
-                        }
+                                '<button class="btn-whatsapp btn-sold" disabled>Indisponível</button>' :
+                                `<a id="btn-compra-${p.id}" href="${linkWhats}" target="_blank" class="btn-whatsapp">Quero esse look</a>`
+                            }
                         </div>
                     </div>
                 </div>
             `;
-                    grid.appendChild(card);
-                    iniciarCarrosselAutomatico(p.id);
-                });
+                        grid.appendChild(card);
+                        iniciarCarrosselAutomatico(p.id);
+                    });
 
-                if (indiceExibicaoAtual >= produtosFiltradosGlobais.length) {
-                    statusDiv.textContent = '• VOCÊ CHEGOU AO FIM DO CATÁLOGO •';
-                    statusDiv.style.display = 'block';
-                } else {
-                    statusDiv.textContent = 'Carregando mais peças...';
-                    statusDiv.style.display = 'block';
-                }
+                    if (indiceExibicaoAtual >= produtosFiltradosGlobais.length) {
+                        statusDiv.textContent = '• VOCÊ CHEGOU AO FIM DO CATÁLOGO •';
+                        statusDiv.style.display = 'block';
+                    } else {
+                        statusDiv.textContent = 'Carregando mais peças...';
+                        statusDiv.style.display = 'block';
+                    }
 
                 } catch (erro) {
                     console.error('Erro ao renderizar lote de produtos:', erro);
