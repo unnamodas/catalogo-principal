@@ -2317,14 +2317,16 @@
             const idsBannerSet = new Set(idsBannerSelecionados.map(normalizarIdProduto));
             let modoLiquidacao = false;
             const CACHE_CATALOGO_TEMPO = 30 * 60 * 1000; // 30 minutos
-            const CACHE_PRODUTOS_KEY = 'unna_catalogo_produtos_v1';
-            const CACHE_LIQUIDACAO_KEY = 'unna_catalogo_liquidacao_v1';
+            const CACHE_PRODUTOS_KEY = 'unna_catalogo_produtos_v2';
+            const CACHE_LIQUIDACAO_KEY = 'unna_catalogo_liquidacao_v2';
+            const FORCAR_ATUALIZACAO_CACHE = new URLSearchParams(window.location.search).get('atualizar') === '1';
             let produtosLiquidacao = [];
             let liquidacaoCarregada = false;
             let carregandoLiquidacao = false;
 
             function lerCacheCatalogo(chave) {
                 try {
+                    if (FORCAR_ATUALIZACAO_CACHE) return null;
                     const registro = JSON.parse(localStorage.getItem(chave) || 'null');
                     if (!registro || !Array.isArray(registro.dados)) return null;
                     if (Date.now() - registro.salvoEm > CACHE_CATALOGO_TEMPO) return null;
@@ -2701,11 +2703,12 @@
                     // 🟢 NOVIDADE DINÂMICA: Dá um "número da sorte" para embaralhar os itens a cada visita
                     p.ordemAleatoria = Math.random();
 
-                    // 🟢 MÁGICA DE ESTOQUE: Se todas as variantes acabaram, o produto inteiro esgota
-                    let todasVariantesEsgotadas = p.variantes.every(v => v.vendido === true || String(v.vendido) === "true");
-                    if (todasVariantesEsgotadas) {
-                        p.vendido = true;
-                    }
+                    // 🟢 MÁGICA DE ESTOQUE: recalcula nos dois sentidos.
+                    // Quando o Bling repõe uma variante, o produto volta automaticamente para vendido=false.
+                    const todasVariantesEsgotadas = p.variantes.every(v =>
+                        v.vendido === true || String(v.vendido).toLowerCase() === "true"
+                    );
+                    p.vendido = todasVariantesEsgotadas;
 
                     const coresUnicasMap = {};
                     p.variantes.forEach(v => {
